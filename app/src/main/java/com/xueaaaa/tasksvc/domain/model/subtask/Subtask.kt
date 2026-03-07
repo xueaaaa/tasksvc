@@ -1,0 +1,12 @@
+package com.xueaaaa.tasksvc.domain.model.subtask
+
+import java.time.LocalDateTime
+import java.util.UUID
+
+data class Subtask(
+    val id: Int? = null,
+    val title: String,
+    val deadlineDate: LocalDateTime,
+    val completed: Boolean,
+    val comments: List<String>
+)
