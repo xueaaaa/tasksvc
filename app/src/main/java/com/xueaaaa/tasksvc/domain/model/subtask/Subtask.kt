@@ -4,7 +4,8 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class Subtask(
-    val id: Int? = null,
+    val id: Int = 0,
+    val taskId: Int,
     val title: String,
     val deadlineDate: LocalDateTime,
     val completed: Boolean,

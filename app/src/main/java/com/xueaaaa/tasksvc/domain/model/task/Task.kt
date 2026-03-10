@@ -7,7 +7,7 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 data class Task(
-    val id: Int? = null,
+    val id: Int = 0,
     val title: String,
     val subject: Subject,
     val deadlineDate: LocalDateTime,

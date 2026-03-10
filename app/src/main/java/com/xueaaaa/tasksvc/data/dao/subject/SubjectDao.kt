@@ -13,15 +13,15 @@ import java.util.UUID
 @Dao
 interface SubjectDao {
     @Insert(onConflict = IGNORE)
-    suspend fun insert(subject: SubjectEntity)
+    suspend fun insert(subject: SubjectEntity): Int
     @Update
     suspend fun update(subject: SubjectEntity)
     @Delete
     suspend fun delete(subject: SubjectEntity)
     @Query("SELECT * FROM subjects ORDER BY name")
-    fun getAll() : Flow<List<SubjectEntity>>
+    fun getAll(): Flow<List<SubjectEntity>>
     @Query("SELECT * FROM subjects WHERE id = :id")
-    fun getById(id: UUID) : Flow<SubjectEntity>
+    fun getById(id: Int): Flow<SubjectEntity>
     @Query ("SELECT * FROM subjects WHERE name = :name")
     fun getByName(name: String): Flow<SubjectEntity>
 }

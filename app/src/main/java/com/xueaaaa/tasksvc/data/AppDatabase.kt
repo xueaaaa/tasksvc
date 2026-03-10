@@ -5,16 +5,28 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import com.xueaaaa.tasksvc.data.converter.LocalDateTimeConverter
 import com.xueaaaa.tasksvc.data.converter.StringListConverter
+import com.xueaaaa.tasksvc.data.converter.WeightConverter
 import com.xueaaaa.tasksvc.data.dao.subject.SubjectDao
 import com.xueaaaa.tasksvc.data.entity.subject.SubjectEntity
+import com.xueaaaa.tasksvc.data.entity.subtask.SubtaskEntity
+import com.xueaaaa.tasksvc.data.entity.task.TaskEntity
 
 @Database(
-    entities = [ SubjectEntity::class ],
+    entities = [
+        SubjectEntity::class,
+        SubtaskEntity::class,
+        TaskEntity::class
+               ],
     version = 1,
     exportSchema = false
 )
-@TypeConverters(StringListConverter::class)
+@TypeConverters(
+    StringListConverter::class,
+    LocalDateTimeConverter::class,
+    WeightConverter::class
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun subjectDao() : SubjectDao
 

@@ -1,0 +1,34 @@
+package com.xueaaaa.tasksvc.data.repository.task
+
+import com.xueaaaa.tasksvc.data.dao.task.TaskDao
+import com.xueaaaa.tasksvc.data.mapper.toTask
+import com.xueaaaa.tasksvc.data.mapper.toTaskEntity
+import com.xueaaaa.tasksvc.domain.model.task.Task
+import com.xueaaaa.tasksvc.domain.repository.task.TaskRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+
+class TaskRepositoryImpl @Inject constructor(
+    private val taskDao: TaskDao
+) : TaskRepository {
+    override suspend fun insert(task: Task) {
+        taskDao.insert(task.toTaskEntity())
+    }
+
+    override suspend fun update(task: Task) {
+        taskDao.update(task.toTaskEntity())
+    }
+
+    override suspend fun delete(task: Task) {
+         taskDao.delete(task.toTaskEntity())
+    }
+
+    override fun getAll(): Flow<List<Task>> {
+        return taskDao.getAll().map { list -> list.map { it.toTask() } }
+    }
+
+    override fun getById(id: Int): Flow<Task> {
+        return taskDao.getById(id).map { it.toTask() }
+    }
+}
