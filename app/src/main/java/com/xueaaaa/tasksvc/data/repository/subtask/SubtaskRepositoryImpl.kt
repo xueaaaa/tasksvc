@@ -12,8 +12,8 @@ import javax.inject.Inject
 class SubtaskRepositoryImpl @Inject constructor(
     private val subtaskDao: SubtaskDao
 ) : SubtaskRepository {
-    override suspend fun insert(subtask: Subtask) {
-        subtaskDao.insert(subtask.toSubtaskEntity())
+    override suspend fun insert(subtask: Subtask): Long {
+        return subtaskDao.insert(subtask.toSubtaskEntity())
     }
 
     override suspend fun update(subtask: Subtask) {

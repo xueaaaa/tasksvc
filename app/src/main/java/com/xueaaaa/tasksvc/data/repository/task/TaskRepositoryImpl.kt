@@ -12,8 +12,8 @@ import javax.inject.Inject
 class TaskRepositoryImpl @Inject constructor(
     private val taskDao: TaskDao
 ) : TaskRepository {
-    override suspend fun insert(task: Task) {
-        taskDao.insert(task.toTaskEntity())
+    override suspend fun insert(task: Task): Long {
+        return taskDao.insert(task.toTaskEntity())
     }
 
     override suspend fun update(task: Task) {

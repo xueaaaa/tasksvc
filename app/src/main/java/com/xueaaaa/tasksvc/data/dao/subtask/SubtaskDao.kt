@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface SubtaskDao {
     @Insert(onConflict = IGNORE)
-    fun insert(subtask: SubtaskEntity) : Int
+    fun insert(subtask: SubtaskEntity) : Long
     @Update
     fun update(subtask: SubtaskEntity)
     @Delete

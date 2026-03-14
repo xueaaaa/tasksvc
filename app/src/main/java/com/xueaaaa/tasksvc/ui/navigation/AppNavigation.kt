@@ -1,9 +1,70 @@
 package com.xueaaaa.tasksvc.ui.navigation
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.rounded.AddCircleOutline
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.zIndex
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.xueaaaa.tasksvc.R
+import com.xueaaaa.tasksvc.ui.components.BottomNavBar
+import com.xueaaaa.tasksvc.ui.screens.overview.OverviewScreen
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
+    val navController = rememberNavController()
+    val screens = listOf(
+        BottomNavItem(
+            titleId = R.string.overview,
+            unselectedIcon = Icons.Outlined.Visibility,
+            selectedIcon = Icons.Filled.Visibility,
+            screen = Screens.OVERVIEW
+        )
+    )
 
+    var selectedScreenIndex by remember { mutableStateOf(0) }
+    Scaffold (
+        bottomBar = {
+            BottomNavBar(
+                screens = screens,
+                selectedScreenIndex = selectedScreenIndex,
+                navController = navController
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {},
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.AddCircleOutline,
+                    contentDescription = stringResource(R.string.add_task)
+                )
+            }
+        }
+    ) {
+        NavHost(
+            navController = navController,
+            startDestination = Screens.OVERVIEW.name,
+            modifier = Modifier.padding(it)
+        ) {
+            composable(Screens.OVERVIEW.name) {
+                OverviewScreen()
+            }
+        }
+    }
 }

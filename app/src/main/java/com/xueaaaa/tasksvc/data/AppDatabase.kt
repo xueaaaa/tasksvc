@@ -9,6 +9,8 @@ import com.xueaaaa.tasksvc.data.converter.LocalDateTimeConverter
 import com.xueaaaa.tasksvc.data.converter.StringListConverter
 import com.xueaaaa.tasksvc.data.converter.WeightConverter
 import com.xueaaaa.tasksvc.data.dao.subject.SubjectDao
+import com.xueaaaa.tasksvc.data.dao.subtask.SubtaskDao
+import com.xueaaaa.tasksvc.data.dao.task.TaskDao
 import com.xueaaaa.tasksvc.data.entity.subject.SubjectEntity
 import com.xueaaaa.tasksvc.data.entity.subtask.SubtaskEntity
 import com.xueaaaa.tasksvc.data.entity.task.TaskEntity
@@ -28,7 +30,9 @@ import com.xueaaaa.tasksvc.data.entity.task.TaskEntity
     WeightConverter::class
 )
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun subjectDao() : SubjectDao
+    abstract fun subjectDao(): SubjectDao
+    abstract fun subtaskDao(): SubtaskDao
+    abstract fun taskDao(): TaskDao
 
     companion object {
         @Volatile

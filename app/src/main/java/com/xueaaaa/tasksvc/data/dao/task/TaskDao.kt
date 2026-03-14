@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface TaskDao {
     @Insert(onConflict = IGNORE)
-    suspend fun insert(task: TaskEntity): Int
+    suspend fun insert(task: TaskEntity): Long
     @Update
     suspend fun update(task: TaskEntity)
     @Delete

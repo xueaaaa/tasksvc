@@ -13,8 +13,8 @@ data class TaskWithDependencies(
     )
     val subtasks: List<SubtaskEntity>,
     @Relation(
-        parentColumn = "id",
-        entityColumn = "subjectId",
+        parentColumn = "subjectId",
+        entityColumn = "id",
         entity = SubjectEntity::class
     )
     val subject: SubjectEntity

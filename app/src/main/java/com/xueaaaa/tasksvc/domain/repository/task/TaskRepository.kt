@@ -4,7 +4,7 @@ import com.xueaaaa.tasksvc.domain.model.task.Task
 import kotlinx.coroutines.flow.Flow
 
 interface TaskRepository {
-    suspend fun insert(task: Task)
+    suspend fun insert(task: Task): Long
     suspend fun update(task: Task)
     suspend fun delete(task: Task)
     fun getAll() : Flow<List<Task>>

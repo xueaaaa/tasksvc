@@ -5,8 +5,14 @@ import com.google.gson.Gson
 import com.xueaaaa.tasksvc.data.AppDatabase
 import com.xueaaaa.tasksvc.data.converter.StringListConverter
 import com.xueaaaa.tasksvc.data.dao.subject.SubjectDao
+import com.xueaaaa.tasksvc.data.dao.subtask.SubtaskDao
+import com.xueaaaa.tasksvc.data.dao.task.TaskDao
 import com.xueaaaa.tasksvc.data.repository.subject.SubjectRepositoryImpl
+import com.xueaaaa.tasksvc.data.repository.subtask.SubtaskRepositoryImpl
+import com.xueaaaa.tasksvc.data.repository.task.TaskRepositoryImpl
 import com.xueaaaa.tasksvc.domain.repository.subject.SubjectRepository
+import com.xueaaaa.tasksvc.domain.repository.subtask.SubtaskRepository
+import com.xueaaaa.tasksvc.domain.repository.task.TaskRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -35,8 +41,28 @@ class DataModule {
 
     @Provides
     @Singleton
+    fun provideSubtaskDao(db: AppDatabase) : SubtaskDao =
+        db.subtaskDao()
+
+    @Provides
+    @Singleton
+    fun provideTaskDao(db: AppDatabase) : TaskDao =
+        db.taskDao()
+
+    @Provides
+    @Singleton
     fun provideSubjectRepository(subjectDao: SubjectDao) : SubjectRepository =
         SubjectRepositoryImpl(subjectDao = subjectDao)
+
+    @Provides
+    @Singleton
+    fun provideSubtaskRepository(subtaskDao: SubtaskDao) : SubtaskRepository =
+        SubtaskRepositoryImpl(subtaskDao = subtaskDao)
+
+    @Provides
+    @Singleton
+    fun provideTaskRepository(taskDao: TaskDao) : TaskRepository =
+        TaskRepositoryImpl(taskDao = taskDao)
 
     @Provides
     @Singleton

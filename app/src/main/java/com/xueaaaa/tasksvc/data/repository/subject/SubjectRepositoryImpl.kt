@@ -12,8 +12,8 @@ import javax.inject.Inject
 class SubjectRepositoryImpl @Inject constructor(
     private val subjectDao: SubjectDao
 ) : SubjectRepository {
-    override suspend fun insert(subject: Subject) {
-        subjectDao.insert(subject.toSubjectEntity())
+    override suspend fun insert(subject: Subject): Long {
+        return subjectDao.insert(subject.toSubjectEntity())
     }
 
     override suspend fun update(subject: Subject) {

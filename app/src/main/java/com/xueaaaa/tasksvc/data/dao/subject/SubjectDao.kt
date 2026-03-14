@@ -13,7 +13,7 @@ import java.util.UUID
 @Dao
 interface SubjectDao {
     @Insert(onConflict = IGNORE)
-    suspend fun insert(subject: SubjectEntity): Int
+    suspend fun insert(subject: SubjectEntity): Long
     @Update
     suspend fun update(subject: SubjectEntity)
     @Delete
