@@ -3,7 +3,9 @@ package com.xueaaaa.tasksvc.di
 import android.content.Context
 import com.google.gson.Gson
 import com.xueaaaa.tasksvc.data.AppDatabase
+import com.xueaaaa.tasksvc.data.converter.LocalDateTimeConverter
 import com.xueaaaa.tasksvc.data.converter.StringListConverter
+import com.xueaaaa.tasksvc.data.converter.WeightConverter
 import com.xueaaaa.tasksvc.data.dao.subject.SubjectDao
 import com.xueaaaa.tasksvc.data.dao.subtask.SubtaskDao
 import com.xueaaaa.tasksvc.data.dao.task.TaskDao
@@ -27,11 +29,15 @@ class DataModule {
     @Singleton
     fun provideDatabase(
         @ApplicationContext context: Context,
-        stringListConverter: StringListConverter) : AppDatabase =
+        stringListConverter: StringListConverter,
+        localDateTimeConverter: LocalDateTimeConverter,
+        weightConverter: WeightConverter) : AppDatabase =
         AppDatabase.createDatabase(
             context = context,
             name = "tasksvc.db",
-            stringListConverter = stringListConverter
+            stringListConverter = stringListConverter,
+            localDateTimeConverter = localDateTimeConverter,
+            weightConverter = weightConverter
         )
 
     @Provides
@@ -72,4 +78,14 @@ class DataModule {
     @Singleton
     fun provideStringListConverter(gson: Gson) : StringListConverter =
         StringListConverter(gson)
+
+    @Provides
+    @Singleton
+    fun provideLocalDateTimeConverter() : LocalDateTimeConverter =
+        LocalDateTimeConverter()
+
+    @Provides
+    @Singleton
+    fun provideWeightConverter() : WeightConverter =
+        WeightConverter()
 }

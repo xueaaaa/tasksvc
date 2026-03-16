@@ -2,7 +2,9 @@ package com.xueaaaa.tasksvc.ui.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.outlined.Book
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material3.BottomAppBar
@@ -24,6 +26,7 @@ import androidx.navigation.compose.rememberNavController
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.ui.components.BottomNavBar
 import com.xueaaaa.tasksvc.ui.screens.overview.OverviewScreen
+import com.xueaaaa.tasksvc.ui.screens.subjects.SubjectsScreen
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -34,15 +37,19 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             unselectedIcon = Icons.Outlined.Visibility,
             selectedIcon = Icons.Filled.Visibility,
             screen = Screens.OVERVIEW
+        ),
+        BottomNavItem(
+            titleId = R.string.subjects,
+            unselectedIcon = Icons.Outlined.Book,
+            selectedIcon = Icons.Filled.Book,
+            screen = Screens.SUBJECTS
         )
     )
 
-    var selectedScreenIndex by remember { mutableStateOf(0) }
     Scaffold (
         bottomBar = {
             BottomNavBar(
                 screens = screens,
-                selectedScreenIndex = selectedScreenIndex,
                 navController = navController
             )
         },
@@ -64,6 +71,10 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         ) {
             composable(Screens.OVERVIEW.name) {
                 OverviewScreen()
+            }
+
+            composable(Screens.SUBJECTS.name) {
+                SubjectsScreen()
             }
         }
     }

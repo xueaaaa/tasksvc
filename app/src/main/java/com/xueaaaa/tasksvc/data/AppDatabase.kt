@@ -21,7 +21,7 @@ import com.xueaaaa.tasksvc.data.entity.task.TaskEntity
         SubtaskEntity::class,
         TaskEntity::class
                ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 @TypeConverters(
@@ -40,14 +40,19 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun createDatabase(context: Context,
                            name: String,
-                           stringListConverter: StringListConverter) : AppDatabase {
+                           stringListConverter: StringListConverter,
+                           localDateTimeConverter: LocalDateTimeConverter,
+                           weightConverter: WeightConverter) : AppDatabase {
             return DB_INSTANCE ?: synchronized(this) {
                 Room.databaseBuilder(
                     context = context,
                     klass = AppDatabase::class.java,
                     name = name
                 )
+                    .fallbackToDestructiveMigration(dropAllTables = true) // DEV ONLY
                     .addTypeConverter(stringListConverter)
+                    .addTypeConverter(localDateTimeConverter)
+                    .addTypeConverter(weightConverter)
                     .build().also { DB_INSTANCE = it }
             }
         }

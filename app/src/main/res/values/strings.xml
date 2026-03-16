@@ -3,4 +3,8 @@
 
     <string name="overview">Overview</string>
     <string name="add_task">Add task</string>
+    <string name="subjects">Subjects</string>
+
+    <string name="subject_name_empty_field_error">Subject name is empty</string>
+    <string name="insertion_error">Error creating entry. Please, try again.</string>
 </resources>
