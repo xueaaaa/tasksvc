@@ -4,6 +4,14 @@
     <string name="overview">Overview</string>
     <string name="add_task">Add task</string>
     <string name="subjects">Subjects</string>
+    <string name="add_subject">Add subject</string>
+    <string name="subject_weight">Subject weight</string>
+    <string name="teachers">Teachers</string>
+    <string name="close">Close</string>
+    <string name="low">Low</string>
+    <string name="medium">Medium</string>
+    <string name="high">High</string>
+    <string name="critical">Critical</string>
 
     <string name="subject_name_empty_field_error">Subject name is empty</string>
     <string name="insertion_error">Error creating entry. Please, try again.</string>
