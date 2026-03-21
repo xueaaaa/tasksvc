@@ -1,15 +1,17 @@
-package com.xueaaaa.tasksvc.ui.components
+package com.xueaaaa.tasksvc.ui.components.subjects
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -23,13 +25,14 @@ fun ViewSubjectSheet(subject: Subject,
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(4.dp, 4.dp, 4.dp, 0.dp),
+            .padding(16.dp, 8.dp, 16.dp, 0.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column {
+        Column(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = subject.name,
                 style = MaterialTheme.typography.displaySmall,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -60,7 +63,10 @@ fun ViewSubjectSheet(subject: Subject,
             }
         }
 
-        Button(onClick = onClose) {
+        Button(
+            onClick = onClose,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        ) {
             Text(text = stringResource(R.string.close))
         }
     }

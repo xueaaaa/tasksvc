@@ -5,8 +5,11 @@
     <string name="add_task">Add task</string>
     <string name="subjects">Subjects</string>
     <string name="add_subject">Add subject</string>
+    <string name="subject_name">Subject name</string>
     <string name="subject_weight">Subject weight</string>
     <string name="teachers">Teachers</string>
+    <string name="teacher">Teacher</string>
+    <string name="add">Add</string>
     <string name="close">Close</string>
     <string name="low">Low</string>
     <string name="medium">Medium</string>

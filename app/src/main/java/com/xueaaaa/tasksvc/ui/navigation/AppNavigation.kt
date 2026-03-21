@@ -7,12 +7,13 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.outlined.Book
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.rounded.AddCircleOutline
-import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,22 +21,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.zIndex
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.ui.components.BottomNavBar
+import com.xueaaaa.tasksvc.ui.components.subjects.AddSubjectSheet
 import com.xueaaaa.tasksvc.ui.screens.overview.OverviewScreen
 import com.xueaaaa.tasksvc.ui.screens.subjects.SubjectsScreen
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppNavigation(modifier: Modifier = Modifier) {
+fun AppNavigation(
+    modifier: Modifier = Modifier
+) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+
     val screens = listOf(
         BottomNavItem(
             titleId = R.string.overview,
@@ -51,6 +55,8 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         )
     )
 
+    var addSubjectSheetOpened by remember { mutableStateOf(false) }
+
     Scaffold (
         bottomBar = {
             BottomNavBar(
@@ -62,7 +68,7 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             when (currentRoute) {
                 Screens.SUBJECTS.name -> {
                     ExtendedFloatingActionButton(
-                        onClick = {},
+                        onClick = { addSubjectSheetOpened = true },
                         icon = {
                             Icon(
                                 imageVector = Icons.Rounded.AddCircleOutline,
@@ -77,6 +83,16 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             }
         }
     ) {
+        if (addSubjectSheetOpened)
+            ModalBottomSheet(
+                onDismissRequest = { addSubjectSheetOpened = false },
+                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            ) {
+                AddSubjectSheet(
+                    onClose = { addSubjectSheetOpened = false }
+                )
+            }
+
         NavHost(
             navController = navController,
             startDestination = Screens.OVERVIEW.name,
