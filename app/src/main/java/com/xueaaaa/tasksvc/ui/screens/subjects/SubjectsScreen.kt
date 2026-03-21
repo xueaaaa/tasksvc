@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -49,11 +50,14 @@ fun SubjectsScreen(
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            LazyColumn() {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize()
+            ) {
                 items(uiState.value.subjects) {
                     Card(
                         modifier = Modifier
-                            .padding(8.dp)
+                            .padding(16.dp)
+                            .fillMaxWidth()
                             .clickable(
                                 onClick = {
                                     showSubjectSheet = true
@@ -63,7 +67,9 @@ fun SubjectsScreen(
                     ) {
                         Text(
                             text = it.name,
-                            style = MaterialTheme.typography.headlineSmall
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(8.dp)
                         )
                     }
                 }
