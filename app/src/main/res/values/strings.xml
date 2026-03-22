@@ -13,6 +13,7 @@
     <string name="edit">Edit</string>
     <string name="remove">Remove</string>
     <string name="close">Close</string>
+    <string name="edit_subject">Edit subject</string>
     <string name="low">Low</string>
     <string name="medium">Medium</string>
     <string name="high">High</string>

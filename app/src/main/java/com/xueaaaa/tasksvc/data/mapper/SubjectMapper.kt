@@ -5,6 +5,7 @@ import com.xueaaaa.tasksvc.domain.model.subject.Subject
 
 fun Subject.toSubjectEntity() : SubjectEntity {
     return SubjectEntity(
+        id = this.id,
         name = this.name,
         weight = this.weight,
         teachers = this.teachers

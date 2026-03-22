@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.domain.model.subject.Subject
 import com.xueaaaa.tasksvc.ui.components.DropdownButton
+import com.xueaaaa.tasksvc.ui.components.subjects.EditSubjectSheet
 import com.xueaaaa.tasksvc.ui.components.subjects.ViewSubjectSheet
 import kotlin.math.exp
 
@@ -68,6 +69,19 @@ fun SubjectsScreen(
             ) {
                 items(uiState.value.subjects) {
                     var actionsExpanded by remember { mutableStateOf(false) }
+                    var editSubjectSheetOpened by remember { mutableStateOf(false) }
+
+                    if (editSubjectSheetOpened) {
+                        ModalBottomSheet(
+                            onDismissRequest = { editSubjectSheetOpened = false },
+                            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                        ) {
+                            EditSubjectSheet(
+                                subject = it,
+                                onClose = { editSubjectSheetOpened = false }
+                            )
+                        }
+                    }
 
                     Card(
                         modifier = Modifier
@@ -100,7 +114,10 @@ fun SubjectsScreen(
                                             contentDescription = null
                                         )
                                     },
-                                    onClick = { }
+                                    onClick = {
+                                        editSubjectSheetOpened = true
+                                        actionsExpanded = false
+                                    }
                                 )
 
                                 HorizontalDivider(
