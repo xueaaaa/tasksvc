@@ -9,7 +9,6 @@ class EditSubjectUseCase @Inject constructor(
     private val repo: SubjectRepository
 ) {
     suspend fun invoke(subject: Subject) {
-        Log.d("!!!", "ID = " + subject.id)
         repo.update(subject)
     }
 }
