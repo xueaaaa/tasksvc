@@ -10,6 +10,8 @@
     <string name="teachers">Teachers</string>
     <string name="teacher">Teacher</string>
     <string name="add">Add</string>
+    <string name="edit">Edit</string>
+    <string name="remove">Remove</string>
     <string name="close">Close</string>
     <string name="low">Low</string>
     <string name="medium">Medium</string>
