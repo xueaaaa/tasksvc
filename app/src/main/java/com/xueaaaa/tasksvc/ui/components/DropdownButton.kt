@@ -15,13 +15,15 @@ import androidx.compose.runtime.setValue
 
 @Composable
 fun DropdownButton(
+    expanded: Boolean,
+    onExpand: () -> Unit,
+    onDismissRequest: () -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
 
     Box() {
         IconButton(
-            onClick = { expanded = true }
+            onClick = onExpand
         ) {
             Icon(
                 imageVector = Icons.Filled.MoreVert,
@@ -31,7 +33,7 @@ fun DropdownButton(
 
         DropdownMenu(
             expanded = expanded,
-            onDismissRequest = { expanded = false },
+            onDismissRequest = onDismissRequest,
             content = content
         )
     }

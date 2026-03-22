@@ -62,7 +62,7 @@ fun EditSubjectSheet(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = stringResource(R.string.add_subject),
+                text = stringResource(R.string.edit_subject),
                 style = MaterialTheme.typography.displaySmall,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )

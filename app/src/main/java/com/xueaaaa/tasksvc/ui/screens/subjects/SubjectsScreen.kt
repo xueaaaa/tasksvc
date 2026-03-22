@@ -13,16 +13,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Card
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,7 +41,6 @@ import com.xueaaaa.tasksvc.domain.model.subject.Subject
 import com.xueaaaa.tasksvc.ui.components.DropdownButton
 import com.xueaaaa.tasksvc.ui.components.subjects.EditSubjectSheet
 import com.xueaaaa.tasksvc.ui.components.subjects.ViewSubjectSheet
-import kotlin.math.exp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,6 +71,7 @@ fun SubjectsScreen(
                 items(uiState.value.subjects) {
                     var actionsExpanded by remember { mutableStateOf(false) }
                     var editSubjectSheetOpened by remember { mutableStateOf(false) }
+                    var deleteSubjectAlertOpened by remember { mutableStateOf(false) }
 
                     if (editSubjectSheetOpened) {
                         ModalBottomSheet(
@@ -81,6 +83,50 @@ fun SubjectsScreen(
                                 onClose = { editSubjectSheetOpened = false }
                             )
                         }
+                    }
+
+                    if (deleteSubjectAlertOpened) {
+                        AlertDialog(
+                            containerColor = MaterialTheme.colorScheme.errorContainer,
+                            iconContentColor = MaterialTheme.colorScheme.onErrorContainer,
+                            textContentColor = MaterialTheme.colorScheme.onErrorContainer,
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.Warning,
+                                    contentDescription = null
+                                )
+                            },
+                            title = {
+                                Text(text = stringResource(R.string.confirm_action))
+                            },
+                            text = {
+                                Text(text = stringResource(R.string.subject_delete_confirm))
+                            },
+                            onDismissRequest = { deleteSubjectAlertOpened = false },
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        viewModel.remove(it)
+                                        deleteSubjectAlertOpened = false
+                                    }
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.remove),
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(
+                                    onClick = { deleteSubjectAlertOpened = false }
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.dismiss),
+                                        color = MaterialTheme.colorScheme.onErrorContainer
+                                    )
+                                }
+                            }
+                        )
                     }
 
                     Card(
@@ -105,7 +151,11 @@ fun SubjectsScreen(
                                 modifier = Modifier.padding(8.dp)
                             )
 
-                            DropdownButton {
+                            DropdownButton(
+                                expanded = actionsExpanded,
+                                onExpand = { actionsExpanded = true },
+                                onDismissRequest = { actionsExpanded = false }
+                            ) {
                                 DropdownMenuItem(
                                     text = { Text(text = stringResource(R.string.edit)) },
                                     leadingIcon = {
@@ -138,7 +188,10 @@ fun SubjectsScreen(
                                             contentDescription = null
                                         )
                                     },
-                                    onClick = {}
+                                    onClick = {
+                                        deleteSubjectAlertOpened = true
+                                        actionsExpanded = false
+                                    }
                                 )
                             }
                         }

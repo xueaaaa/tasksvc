@@ -8,6 +8,7 @@ import com.xueaaaa.tasksvc.domain.model.ui.UiState
 import com.xueaaaa.tasksvc.domain.model.weight.Weight
 import com.xueaaaa.tasksvc.domain.usecase.subject.AddSubjectUseCase
 import com.xueaaaa.tasksvc.domain.usecase.subject.GetSubjectsUseCase
+import com.xueaaaa.tasksvc.domain.usecase.subject.RemoveSubjectUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +22,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SubjectsViewModel @Inject constructor(
     private val getSubjectsUseCase: GetSubjectsUseCase,
+    private val removeSubjectUseCase: RemoveSubjectUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(SubjectsUiState())
     val uiState = _uiState.asStateFlow()
@@ -32,6 +34,12 @@ class SubjectsViewModel @Inject constructor(
                     it.copy(subjects = new)
                 }
             }
+        }
+    }
+
+    fun remove(subject: Subject) {
+        viewModelScope.launch {
+            removeSubjectUseCase.remove(subject)
         }
     }
 }
