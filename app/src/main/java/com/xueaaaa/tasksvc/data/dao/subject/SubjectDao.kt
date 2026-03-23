@@ -24,4 +24,6 @@ interface SubjectDao {
     fun getById(id: Int): Flow<SubjectEntity>
     @Query ("SELECT * FROM subjects WHERE name = :name")
     fun getByName(name: String): Flow<SubjectEntity>
+    @Query("SELECT * FROM subjects WHERE name LIKE '%' || :namePart || '%'")
+    fun getByNamePart(namePart: String): Flow<List<SubjectEntity>>
 }

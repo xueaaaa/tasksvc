@@ -35,4 +35,8 @@ class SubjectRepositoryImpl @Inject constructor(
     override fun getByName(name: String): Flow<Subject> {
         return subjectDao.getByName(name).map { it.toSubject() }
     }
+
+    override fun getByNamePart(namePart: String): Flow<List<Subject>> {
+        return subjectDao.getByNamePart(namePart).map { list -> list.map { it.toSubject() } }
+    }
 }

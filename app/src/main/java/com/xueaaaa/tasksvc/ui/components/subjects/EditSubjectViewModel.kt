@@ -8,6 +8,7 @@ import com.xueaaaa.tasksvc.domain.usecase.subject.EditSubjectUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -19,15 +20,21 @@ class EditSubjectViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     fun onNameChange(value: String) {
-        _uiState.value = _uiState.value.copy(name = value)
+        _uiState.update {
+            it.copy(name = value)
+        }
     }
 
     fun onWeightChange(weight: Weight) {
-        _uiState.value = _uiState.value.copy(weight = weight)
+        _uiState.update {
+            it.copy(weight = weight)
+        }
     }
 
     fun onTeacherInputChange(value: String) {
-        _uiState.value = _uiState.value.copy(teacherInput = value)
+        _uiState.update {
+            it.copy(teacherInput = value)
+        }
     }
 
     fun addTeacher() {
@@ -35,28 +42,34 @@ class EditSubjectViewModel @Inject constructor(
         val teacher = state.teacherInput.trim()
 
         if (teacher.isNotBlank() && teacher !in state.teachers) {
-            _uiState.value = state.copy(
-                teachers = state.teachers + teacher,
-                teacherInput = ""
-            )
+            _uiState.update {
+                state.copy(
+                    teachers = state.teachers + teacher,
+                    teacherInput = ""
+                )
+            }
         }
     }
 
     fun removeTeacher(teacher: String) {
-        _uiState.value = _uiState.value.copy(
-            teachers = _uiState.value.teachers - teacher
-        )
+        _uiState.update {
+            it.copy(
+                teachers = _uiState.value.teachers - teacher
+            )
+        }
     }
 
     fun loadSubject(subject: Subject) {
         if (_uiState.value.id != 0) return
 
-        _uiState.value = _uiState.value.copy(
-            id = subject.id,
-            name = subject.name,
-            weight = subject.weight,
-            teachers = subject.teachers
-        )
+        _uiState.update {
+            it.copy(
+                id = subject.id,
+                name = subject.name,
+                weight = subject.weight,
+                teachers = subject.teachers
+            )
+        }
     }
 
     fun editSubject() {
