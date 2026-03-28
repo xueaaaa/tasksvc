@@ -1,6 +1,5 @@
 package com.xueaaaa.tasksvc.domain.usecase.subject
 
-import android.util.Log
 import com.xueaaaa.tasksvc.domain.model.subject.Subject
 import com.xueaaaa.tasksvc.domain.repository.subject.SubjectRepository
 import javax.inject.Inject

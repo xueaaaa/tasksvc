@@ -12,6 +12,8 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -28,6 +30,7 @@ import androidx.navigation.compose.rememberNavController
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.ui.components.BottomNavBar
 import com.xueaaaa.tasksvc.ui.components.subjects.AddSubjectSheet
+import com.xueaaaa.tasksvc.ui.components.tasks.AddTaskSheet
 import com.xueaaaa.tasksvc.ui.screens.overview.OverviewScreen
 import com.xueaaaa.tasksvc.ui.screens.subjects.SubjectsScreen
 
@@ -37,6 +40,7 @@ fun AppNavigation(
     modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
+    val snackbarHostState by remember { mutableStateOf(SnackbarHostState()) }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
@@ -56,8 +60,12 @@ fun AppNavigation(
     )
 
     var addSubjectSheetOpened by remember { mutableStateOf(false) }
+    var addTaskSheetOpened by remember { mutableStateOf(false) }
 
     Scaffold (
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
         bottomBar = {
             BottomNavBar(
                 screens = screens,
@@ -66,6 +74,19 @@ fun AppNavigation(
         },
         floatingActionButton = {
             when (currentRoute) {
+                Screens.OVERVIEW.name -> {
+                    ExtendedFloatingActionButton(
+                        onClick = { addTaskSheetOpened = true },
+                        icon = {
+                            Icon(
+                                imageVector = Icons.Rounded.AddCircleOutline,
+                                contentDescription = stringResource(R.string.add_task)
+                            )
+                        },
+                        text =  { Text(text = stringResource(R.string.add_task)) }
+                    )
+                }
+
                 Screens.SUBJECTS.name -> {
                     ExtendedFloatingActionButton(
                         onClick = { addSubjectSheetOpened = true },
@@ -74,10 +95,8 @@ fun AppNavigation(
                                 imageVector = Icons.Rounded.AddCircleOutline,
                                 contentDescription = stringResource(R.string.add_subject)
                             )
-                               },
-                        text = {
-                            Text(text = stringResource(R.string.add_subject))
-                        }
+                        },
+                        text = { Text(text = stringResource(R.string.add_subject)) }
                     )
                 }
             }
@@ -89,7 +108,18 @@ fun AppNavigation(
                 sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
             ) {
                 AddSubjectSheet(
-                    onClose = { addSubjectSheetOpened = false }
+                    onClose = { addSubjectSheetOpened = false },
+                    snackbarHostState = snackbarHostState
+                )
+            }
+
+        if (addTaskSheetOpened)
+            ModalBottomSheet(
+                onDismissRequest = { addTaskSheetOpened = false },
+                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            ) {
+                AddTaskSheet(
+                    onClose = { addTaskSheetOpened = false }
                 )
             }
 

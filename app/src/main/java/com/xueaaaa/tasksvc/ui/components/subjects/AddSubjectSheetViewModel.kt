@@ -2,6 +2,8 @@ package com.xueaaaa.tasksvc.ui.components.subjects
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.xueaaaa.tasksvc.R
+import com.xueaaaa.tasksvc.domain.model.ui.UiState
 import com.xueaaaa.tasksvc.domain.model.weight.Weight
 import com.xueaaaa.tasksvc.domain.usecase.subject.AddSubjectUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -58,35 +60,47 @@ class AddSubjectSheetViewModel @Inject constructor(
         }
     }
 
-    fun addSubject(): Boolean {
+    fun addSubject(): Result<Long> {
         val state = _uiState.value
-        var success = false
+        var result = Result.success(0L)
 
         viewModelScope.launch {
-            success = addSubjectUseCase.invoke(
+            result = addSubjectUseCase.invoke(
                 state.name,
                 state.weight,
                 state.teachers
-            ).isSuccess
+            )
 
-            if (success) {
+            if (result.isSuccess) {
                 _uiState.update {
                     it.copy(
                         name = "",
                         weight = Weight.LOW,
                         teachers = listOf(),
-                        teacherInput = ""
+                        teacherInput = "",
                     )
                 }
+                updateUiState(UiState.Success(Unit))
             }
+            else updateUiState(UiState.Error(result.exceptionOrNull()!!.message?.toInt()
+                ?: R.string.unknown_error))
         }
 
-        return success
+        return result
+    }
+
+    fun updateUiState(state: UiState<Unit>) {
+        _uiState.update {
+            it.copy(
+                state = state
+            )
+        }
     }
 }
 data class AddSubjectUiState(
     val name: String = "",
     val weight: Weight = Weight.LOW,
     val teachers: List<String> = listOf(),
-    val teacherInput: String = ""
+    val teacherInput: String = "",
+    val state: UiState<Unit> = UiState.Idle
 )

@@ -23,9 +23,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,16 +40,32 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xueaaaa.tasksvc.R
+import com.xueaaaa.tasksvc.domain.model.ui.UiState
 import com.xueaaaa.tasksvc.domain.model.weight.Weight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddSubjectSheet(
-    viewModel: AddSubjectSheetViewModel = hiltViewModel(),
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    snackbarHostState: SnackbarHostState,
+    viewModel: AddSubjectSheetViewModel = hiltViewModel()
 ) {
     var weightDropdownExpanded by remember { mutableStateOf(false) }
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val errorText =  stringResource((uiState.state as? UiState.Error)?.messageId ?: R.string.unknown_error)
+
+    LaunchedEffect(uiState.state) {
+        when (uiState.state) {
+            is UiState.Error -> {
+                snackbarHostState.showSnackbar(
+                    message = errorText,
+                    duration = SnackbarDuration.Long
+                )
+            }
+
+            else -> {}
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -187,8 +206,8 @@ fun AddSubjectSheet(
         ) {
             Button(
                 onClick = {
-                    val success = viewModel.addSubject()
-                    if (success) onClose()
+                    val result = viewModel.addSubject()
+                    if (result.isSuccess) onClose()
                 },
                 modifier = Modifier.padding(0.dp, 0.dp, 12.dp, 0.dp)
             ) {

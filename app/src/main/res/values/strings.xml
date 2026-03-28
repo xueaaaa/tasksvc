@@ -3,6 +3,12 @@
 
     <string name="overview">Overview</string>
     <string name="add_task">Add task</string>
+    <string name="task_title">Task title</string>
+    <string name="deadline">Deadline</string>
+    <string name="date">Date</string>
+    <string name="time">Time</string>
+    <string name="subject">Subject</string>
+    <string name="empty_subject">Subject not selected</string>
     <string name="subjects">Subjects</string>
     <string name="add_subject">Add subject</string>
     <string name="subject_name">Subject name</string>
@@ -21,7 +27,12 @@
     <string name="medium">Medium</string>
     <string name="high">High</string>
     <string name="critical">Critical</string>
+    <string name="ok">OK</string>
 
-    <string name="subject_name_empty_field_error">Subject name is empty</string>
+    <string name="subject_name_empty_field_error">Subject name is empty.</string>
+    <string name="task_title_empty_field_error">Task title is empty.</string>
+    <string name="invalid_date_time_error">Invalid date-time value.</string>
+    <string name="empty_subject_error">Subject cannot be empty.</string>
     <string name="insertion_error">Error creating entry. Please, try again.</string>
+    <string name="unknown_error">Unknown error.</string>
 </resources>

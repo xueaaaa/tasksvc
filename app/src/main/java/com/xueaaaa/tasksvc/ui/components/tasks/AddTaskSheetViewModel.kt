@@ -1,0 +1,134 @@
+package com.xueaaaa.tasksvc.ui.components.tasks
+
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.xueaaaa.tasksvc.R
+import com.xueaaaa.tasksvc.domain.model.subject.Subject
+import com.xueaaaa.tasksvc.domain.model.ui.UiState
+import com.xueaaaa.tasksvc.domain.model.weight.Weight
+import com.xueaaaa.tasksvc.domain.usecase.subject.GetSubjectsUseCase
+import com.xueaaaa.tasksvc.domain.usecase.task.AddTaskUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneOffset
+import javax.inject.Inject
+
+@HiltViewModel
+class AddTaskSheetViewModel @Inject constructor(
+    private val addTaskUseCase: AddTaskUseCase,
+    private val getSubjectsUseCase: GetSubjectsUseCase
+): ViewModel() {
+    private val _uiState = MutableStateFlow(AddTaskUiState())
+    val uiState = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            getSubjectsUseCase.invoke().collect { new ->
+                _uiState.update {
+                    it.copy(
+                        subjects = new
+                    )
+                }
+            }
+        }
+    }
+
+    fun onTitleChange(value: String) {
+        _uiState.update {
+            it.copy(
+                title = value
+            )
+        }
+    }
+
+    fun onSubjectChange(value: Subject) {
+        _uiState.update {
+            it.copy(
+                subject = value
+            )
+        }
+    }
+
+    fun onDateChange(value: Long) {
+        _uiState.update {
+            it.copy(
+                deadlineDate = Instant
+                    .ofEpochMilli(value)
+                    .atZone(ZoneOffset.systemDefault())
+                    .toLocalDate()
+            )
+        }
+    }
+
+    fun onTimeChange(hour: Int, minute: Int) {
+        _uiState.update {
+            it.copy(
+                deadlineTime = LocalTime.of(hour, minute)
+            )
+        }
+    }
+
+    fun onWeightChange(value: Weight) {
+        _uiState.update {
+            it.copy(
+                weight = value
+            )
+        }
+    }
+
+    fun add() {
+        val state = _uiState.value
+
+        viewModelScope.launch {
+            val result = addTaskUseCase.invoke(
+                title = state.title,
+                subject = state.subject,
+                deadlineDate = LocalDateTime.of(state.deadlineDate, state.deadlineTime),
+                weight = state.weight
+            )
+
+            if (result.isSuccess) {
+                _uiState.update {
+                    it.copy(
+                        title = "",
+                        subject = null,
+                        deadlineDate = LocalDate.now(),
+                        deadlineTime = LocalTime.now(),
+                        weight = Weight.LOW
+                    )
+                }
+
+                updateUiState(UiState.Success(Unit))
+            }
+            else updateUiState(UiState.Error(result.exceptionOrNull()!!.message?.toInt()
+                ?: R.string.unknown_error))
+        }
+    }
+
+    fun updateUiState(state: UiState<Unit>) {
+        _uiState.update {
+            it.copy(
+                state = state
+            )
+        }
+    }
+}
+
+data class AddTaskUiState (
+    val state: UiState<Unit> = UiState.Idle,
+    val subjects: List<Subject> = listOf(),
+
+    val title: String = "",
+    val subject: Subject? = null,
+    val deadlineDate: LocalDate = LocalDate.now(),
+    val deadlineTime: LocalTime = LocalTime.now(),
+    val weight: Weight = Weight.LOW
+)
