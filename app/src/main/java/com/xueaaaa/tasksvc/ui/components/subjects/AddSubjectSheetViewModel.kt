@@ -60,12 +60,11 @@ class AddSubjectSheetViewModel @Inject constructor(
         }
     }
 
-    fun addSubject(): Result<Long> {
+    fun addSubject(){
         val state = _uiState.value
-        var result = Result.success(0L)
 
         viewModelScope.launch {
-            result = addSubjectUseCase.invoke(
+            val result = addSubjectUseCase.invoke(
                 state.name,
                 state.weight,
                 state.teachers
@@ -85,8 +84,6 @@ class AddSubjectSheetViewModel @Inject constructor(
             else updateUiState(UiState.Error(result.exceptionOrNull()!!.message?.toInt()
                 ?: R.string.unknown_error))
         }
-
-        return result
     }
 
     fun updateUiState(state: UiState<Unit>) {

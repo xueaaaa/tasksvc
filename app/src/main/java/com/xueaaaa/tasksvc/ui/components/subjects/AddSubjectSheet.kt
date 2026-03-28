@@ -42,6 +42,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.domain.model.ui.UiState
 import com.xueaaaa.tasksvc.domain.model.weight.Weight
+import com.xueaaaa.tasksvc.ui.components.TwoButtonsPanel
+import com.xueaaaa.tasksvc.ui.components.WeightDropdownSelector
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,53 +96,14 @@ fun AddSubjectSheet(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            ExposedDropdownMenuBox(
+            WeightDropdownSelector(
+                value = uiState.weight,
                 expanded = weightDropdownExpanded,
-                onExpandedChange = { weightDropdownExpanded = !weightDropdownExpanded }
-            ) {
-                TextField(
-                    value = when (uiState.weight) {
-                        Weight.LOW -> stringResource(R.string.low)
-                        Weight.MEDIUM -> stringResource(R.string.medium)
-                        Weight.HIGH -> stringResource(R.string.high)
-                        Weight.CRITICAL -> stringResource(R.string.critical)
-                    },
-                    onValueChange = {},
-                    label = { Text(text = stringResource(R.string.subject_weight)) },
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = weightDropdownExpanded)
-                    },
-                    readOnly = true,
-                    singleLine = true,
-                    modifier = Modifier
-                        .menuAnchor()
-                        .fillMaxWidth()
-                )
-
-                ExposedDropdownMenu(
-                    expanded = weightDropdownExpanded,
-                    onDismissRequest = { weightDropdownExpanded = false }
-                ) {
-                    Weight.entries.forEach {
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = when (it) {
-                                        Weight.LOW -> stringResource(R.string.low)
-                                        Weight.MEDIUM -> stringResource(R.string.medium)
-                                        Weight.HIGH -> stringResource(R.string.high)
-                                        Weight.CRITICAL -> stringResource(R.string.critical)
-                                    }
-                                )
-                            },
-                            onClick = {
-                                viewModel.onWeightChange(it)
-                                weightDropdownExpanded = false
-                            }
-                        )
-                    }
-                }
-            }
+                onExpandedChange = { weightDropdownExpanded = !weightDropdownExpanded },
+                onDismissRequest = { weightDropdownExpanded = false },
+                onWeightChange = { viewModel.onWeightChange(it) },
+                modifier = Modifier.fillMaxWidth()
+            )
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -200,23 +163,15 @@ fun AddSubjectSheet(
             }
         }
 
-        Row(
-            horizontalArrangement = Arrangement.Center,
+        TwoButtonsPanel(
+            onActionButtonClick = {
+                viewModel.addSubject()
+                if (uiState.state is UiState.Success) onClose()
+            },
+            actionButtonLabel = stringResource(R.string.add),
+            onDismissButtonClick = onClose,
+            dismissButtonLabel = stringResource(R.string.close),
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Button(
-                onClick = {
-                    val result = viewModel.addSubject()
-                    if (result.isSuccess) onClose()
-                },
-                modifier = Modifier.padding(0.dp, 0.dp, 12.dp, 0.dp)
-            ) {
-                Text(text = stringResource(R.string.add))
-            }
-
-            OutlinedButton(onClick = onClose) {
-                Text(text = stringResource(R.string.close))
-            }
-        }
+        )
     }
 }

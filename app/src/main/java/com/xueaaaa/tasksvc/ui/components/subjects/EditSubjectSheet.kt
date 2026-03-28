@@ -39,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.domain.model.subject.Subject
 import com.xueaaaa.tasksvc.domain.model.weight.Weight
+import com.xueaaaa.tasksvc.ui.components.TwoButtonsPanel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -185,23 +186,15 @@ fun EditSubjectSheet(
             }
         }
 
-        Row(
-            horizontalArrangement = Arrangement.Center,
+        TwoButtonsPanel(
+            onActionButtonClick = {
+                viewModel.editSubject()
+                onClose()
+            },
+            actionButtonLabel = stringResource(R.string.edit),
+            onDismissButtonClick = onClose,
+            dismissButtonLabel = stringResource(R.string.close),
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Button(
-                onClick = {
-                    viewModel.editSubject()
-                    onClose()
-                },
-                modifier = Modifier.padding(0.dp, 0.dp, 12.dp, 0.dp)
-            ) {
-                Text(text = stringResource(R.string.edit))
-            }
-
-            OutlinedButton(onClick = onClose) {
-                Text(text = stringResource(R.string.close))
-            }
-        }
+        )
     }
 }

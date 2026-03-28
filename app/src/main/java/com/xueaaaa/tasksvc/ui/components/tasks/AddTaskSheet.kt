@@ -50,6 +50,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.domain.model.ui.UiState
 import com.xueaaaa.tasksvc.domain.model.weight.Weight
+import com.xueaaaa.tasksvc.ui.components.DateSelector
+import com.xueaaaa.tasksvc.ui.components.TimeSelector
+import com.xueaaaa.tasksvc.ui.components.TwoButtonsPanel
+import com.xueaaaa.tasksvc.ui.components.WeightDropdownSelector
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
@@ -63,10 +68,11 @@ fun AddTaskSheet(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var subjectsDropdownExpanded by remember { mutableStateOf(false) }
     var weightDropdownExpanded by remember { mutableStateOf(false) }
-    var showDateModal by remember { mutableStateOf(false) }
-    var showTimeModal by remember { mutableStateOf(false) }
     val datePickerState = rememberDatePickerState()
-    val timePickerState = rememberTimePickerState()
+    val timePickerState = rememberTimePickerState(
+        initialHour = LocalTime.now().hour,
+        initialMinute = LocalTime.now().minute
+    )
 
     Column(
         modifier = Modifier
@@ -132,53 +138,14 @@ fun AddTaskSheet(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            ExposedDropdownMenuBox(
+            WeightDropdownSelector(
+                value = uiState.weight,
                 expanded = weightDropdownExpanded,
-                onExpandedChange = { weightDropdownExpanded = !weightDropdownExpanded }
-            ) {
-                TextField(
-                    value = when (uiState.weight) {
-                        Weight.LOW -> stringResource(R.string.low)
-                        Weight.MEDIUM -> stringResource(R.string.medium)
-                        Weight.HIGH -> stringResource(R.string.high)
-                        Weight.CRITICAL -> stringResource(R.string.critical)
-                    },
-                    onValueChange = {},
-                    label = { Text(text = stringResource(R.string.subject_weight)) },
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = weightDropdownExpanded)
-                    },
-                    readOnly = true,
-                    singleLine = true,
-                    modifier = Modifier
-                        .menuAnchor()
-                        .fillMaxWidth()
-                )
-
-                ExposedDropdownMenu(
-                    expanded = weightDropdownExpanded,
-                    onDismissRequest = { weightDropdownExpanded = false }
-                ) {
-                    Weight.entries.forEach {
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = when (it) {
-                                        Weight.LOW -> stringResource(R.string.low)
-                                        Weight.MEDIUM -> stringResource(R.string.medium)
-                                        Weight.HIGH -> stringResource(R.string.high)
-                                        Weight.CRITICAL -> stringResource(R.string.critical)
-                                    }
-                                )
-                            },
-                            onClick = {
-                                viewModel.onWeightChange(it)
-                                weightDropdownExpanded = false
-                            }
-                        )
-                    }
-                }
-            }
+                onExpandedChange = { weightDropdownExpanded = !weightDropdownExpanded },
+                onDismissRequest = { weightDropdownExpanded = false },
+                onWeightChange = { viewModel.onWeightChange(it) },
+                modifier = Modifier.fillMaxWidth()
+            )
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -192,132 +159,32 @@ fun AddTaskSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                TextField(
-                    value = uiState.deadlineDate.format(
-                        DateTimeFormatter
-                            .ofLocalizedDate(FormatStyle.MEDIUM)
-                            .withLocale(Locale.getDefault())
-                    ),
-                    label = { Text(text = stringResource(R.string.date)) },
-                    trailingIcon = {
-                        Icon(
-                            imageVector = Icons.Outlined.DateRange,
-                            contentDescription = stringResource(R.string.date)
-                        )
-                    },
-                    onValueChange = { },
-                    readOnly = true,
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth(0.5f)
-                        .pointerInput(uiState.deadlineDate) {
-                            awaitEachGesture {
-                                awaitFirstDown(pass = PointerEventPass.Initial)
-                                val upEvent = waitForUpOrCancellation(pass = PointerEventPass.Initial)
-                                if (upEvent != null) showDateModal = true
-                            }
-                        }
+                DateSelector(
+                    value = uiState.deadlineDate,
+                    datePickerState = datePickerState,
+                    onConfirmButtonClick = { viewModel.onDateChange(datePickerState.selectedDateMillis ?: 0)},
+                    modifier = Modifier.fillMaxWidth(0.5f)
                 )
-
-                if (showDateModal) {
-                    DatePickerDialog(
-                        onDismissRequest = { showDateModal = false },
-                        confirmButton = {
-                            TextButton(
-                                onClick = {
-                                    viewModel.onDateChange(datePickerState.selectedDateMillis ?: 0)
-                                    showDateModal = false
-                                }
-                            ) {
-                                Text(text = stringResource(R.string.ok))
-                            }
-                        },
-                        dismissButton = {
-                            TextButton(
-                                onClick = { showDateModal = false }
-                            ) {
-                                Text(text = stringResource(R.string.dismiss))
-                            }
-                        }
-                    ) {
-                        DatePicker(state = datePickerState)
-                    }
-                }
 
                 Spacer(modifier = Modifier.width(12.dp))
 
-                TextField(
-                    value = uiState.deadlineTime.format(
-                        DateTimeFormatter
-                            .ofLocalizedTime(FormatStyle.SHORT)
-                            .withLocale(Locale.getDefault())
-                    ),
-                    onValueChange = {},
-                    label = { Text(text = stringResource(R.string.time)) },
-                    trailingIcon = {
-                        Icon(
-                            imageVector = Icons.Outlined.Timer,
-                            contentDescription = stringResource(R.string.time)
-                        )
-                    },
-                    singleLine = true,
-                    readOnly = true,
-                    modifier = Modifier
-                        .pointerInput(uiState.deadlineTime) {
-                            awaitEachGesture {
-                                awaitFirstDown(pass = PointerEventPass.Initial)
-                                val upEvent =
-                                    waitForUpOrCancellation(pass = PointerEventPass.Initial)
-                                if (upEvent != null) showTimeModal = true
-                            }
-                        }
+                TimeSelector(
+                    value = uiState.deadlineTime,
+                    timePickerState = timePickerState,
+                    onConfirmButtonClick = { viewModel.onTimeChange(timePickerState.hour, timePickerState.minute) }
                 )
-
-                if (showTimeModal) {
-                    AlertDialog(
-                        onDismissRequest = { showTimeModal = false },
-                        confirmButton = {
-                            TextButton(
-                                onClick = {
-                                    viewModel.onTimeChange(timePickerState.hour, timePickerState.minute)
-                                    showTimeModal = false
-                                }
-                            ) {
-                                Text(text = stringResource(R.string.ok))
-                            }
-                        },
-                        dismissButton = {
-                            TextButton(
-                                onClick = { showTimeModal = false }
-                            ) {
-                                Text(text = stringResource(R.string.dismiss))
-                            }
-                        },
-                        text = {
-                            TimeInput(state = timePickerState)
-                        }
-                    )
-                }
             }
         }
 
-        Row(
-            horizontalArrangement = Arrangement.Center,
+        TwoButtonsPanel(
+            onActionButtonClick = {
+                viewModel.add()
+                if (uiState.state is UiState.Success) onClose()
+            },
+            actionButtonLabel = stringResource(R.string.add),
+            onDismissButtonClick = onClose,
+            dismissButtonLabel = stringResource(R.string.close),
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Button(
-                onClick = {
-                    viewModel.add()
-                    if (uiState.state is UiState.Success) onClose()
-                },
-                modifier = Modifier.padding(0.dp, 0.dp, 12.dp, 0.dp)
-            ) {
-                Text(text = stringResource(R.string.add))
-            }
-
-            OutlinedButton(onClick = onClose) {
-                Text(text = stringResource(R.string.close))
-            }
-        }
+        )
     }
 }
