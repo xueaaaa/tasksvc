@@ -1,5 +1,7 @@
 package com.xueaaaa.tasksvc.ui.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
@@ -62,78 +64,82 @@ fun AppNavigation(
     var addSubjectSheetOpened by remember { mutableStateOf(false) }
     var addTaskSheetOpened by remember { mutableStateOf(false) }
 
-    Scaffold (
-        snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
-        },
-        bottomBar = {
-            BottomNavBar(
-                screens = screens,
-                navController = navController
-            )
-        },
-        floatingActionButton = {
-            when (currentRoute) {
-                Screens.OVERVIEW.name -> {
-                    ExtendedFloatingActionButton(
-                        onClick = { addTaskSheetOpened = true },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Rounded.AddCircleOutline,
-                                contentDescription = stringResource(R.string.add_task)
-                            )
-                        },
-                        text =  { Text(text = stringResource(R.string.add_task)) }
-                    )
-                }
-
-                Screens.SUBJECTS.name -> {
-                    ExtendedFloatingActionButton(
-                        onClick = { addSubjectSheetOpened = true },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Rounded.AddCircleOutline,
-                                contentDescription = stringResource(R.string.add_subject)
-                            )
-                        },
-                        text = { Text(text = stringResource(R.string.add_subject)) }
-                    )
-                }
-            }
-        }
-    ) {
-        if (addSubjectSheetOpened)
-            ModalBottomSheet(
-                onDismissRequest = { addSubjectSheetOpened = false },
-                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-            ) {
-                AddSubjectSheet(
-                    onClose = { addSubjectSheetOpened = false },
-                    snackbarHostState = snackbarHostState
+    Box(modifier = Modifier.fillMaxSize()) {
+        Scaffold(
+            snackbarHost = {
+                SnackbarHost(hostState = snackbarHostState)
+            },
+            bottomBar = {
+                BottomNavBar(
+                    screens = screens,
+                    navController = navController
                 )
-            }
+            },
+            floatingActionButton = {
+                when (currentRoute) {
+                    Screens.OVERVIEW.name -> {
+                        ExtendedFloatingActionButton(
+                            onClick = { addTaskSheetOpened = true },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.AddCircleOutline,
+                                    contentDescription = stringResource(R.string.add_task)
+                                )
+                            },
+                            text = { Text(text = stringResource(R.string.add_task)) }
+                        )
+                    }
 
-        if (addTaskSheetOpened)
-            ModalBottomSheet(
-                onDismissRequest = { addTaskSheetOpened = false },
-                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-            ) {
-                AddTaskSheet(
-                    onClose = { addTaskSheetOpened = false }
-                )
+                    Screens.SUBJECTS.name -> {
+                        ExtendedFloatingActionButton(
+                            onClick = { addSubjectSheetOpened = true },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.AddCircleOutline,
+                                    contentDescription = stringResource(R.string.add_subject)
+                                )
+                            },
+                            text = { Text(text = stringResource(R.string.add_subject)) }
+                        )
+                    }
+                }
             }
-
-        NavHost(
-            navController = navController,
-            startDestination = Screens.OVERVIEW.name,
-            modifier = Modifier.padding(it)
         ) {
-            composable(Screens.OVERVIEW.name) {
-                OverviewScreen()
-            }
+            if (addSubjectSheetOpened)
+                ModalBottomSheet(
+                    onDismissRequest = { addSubjectSheetOpened = false },
+                    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                    modifier = Modifier.padding(top = it.calculateTopPadding())
+                ) {
+                    AddSubjectSheet(
+                        onClose = { addSubjectSheetOpened = false },
+                        snackbarHostState = snackbarHostState
+                    )
+                }
 
-            composable(Screens.SUBJECTS.name) {
-                SubjectsScreen()
+            if (addTaskSheetOpened)
+                ModalBottomSheet(
+                    onDismissRequest = { addTaskSheetOpened = false },
+                    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                    modifier = Modifier.padding(top = it.calculateTopPadding())
+                ) {
+                    AddTaskSheet(
+                        onClose = { addTaskSheetOpened = false }
+                    )
+                }
+
+            NavHost(
+                navController = navController,
+                startDestination = Screens.OVERVIEW.name,
+                modifier = Modifier.padding(it)
+            ) {
+                composable(Screens.OVERVIEW.name) {
+                    OverviewScreen()
+                }
+
+                composable(Screens.SUBJECTS.name) {
+                    SubjectsScreen()
+                }
             }
         }
     }

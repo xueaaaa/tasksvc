@@ -21,6 +21,7 @@ data class TaskEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val title: String,
     val subjectId: Int,
+    val creationDate: LocalDateTime,
     val deadlineDate: LocalDateTime,
     val weight: Weight,
     val completed: Boolean,

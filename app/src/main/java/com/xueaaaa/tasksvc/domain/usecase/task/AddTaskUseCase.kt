@@ -20,6 +20,7 @@ class AddTaskUseCase @Inject constructor(
         val task = Task(
             title = title,
             subject = subject,
+            creationDate = LocalDateTime.now(),
             deadlineDate = deadlineDate,
             weight = weight,
             subtasks = listOf(),

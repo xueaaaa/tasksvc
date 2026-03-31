@@ -28,6 +28,9 @@
     <string name="high">High</string>
     <string name="critical">Critical</string>
     <string name="ok">OK</string>
+    <string name="tasks">Tasks</string>
+    <string name="days_left">%s days left</string>
+    <string name="weight">Weight</string>
 
     <string name="subject_name_empty_field_error">Subject name is empty.</string>
     <string name="task_title_empty_field_error">Task title is empty.</string>
