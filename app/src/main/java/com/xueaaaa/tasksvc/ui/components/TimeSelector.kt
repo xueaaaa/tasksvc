@@ -23,6 +23,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import com.xueaaaa.tasksvc.R
+import com.xueaaaa.tasksvc.domain.util.formattedTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -39,11 +40,7 @@ fun TimeSelector(
     var showTimeModal by remember { mutableStateOf(false) }
 
     TextField(
-        value = value.format(
-            DateTimeFormatter
-                .ofLocalizedTime(FormatStyle.SHORT)
-                .withLocale(Locale.getDefault())
-        ),
+        value = value.formattedTime(),
         onValueChange = {},
         label = { Text(text = stringResource(R.string.time)) },
         trailingIcon = {

@@ -24,12 +24,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.domain.model.task.Task
+import com.xueaaaa.tasksvc.domain.model.task.calculateDeadlineScale
+import com.xueaaaa.tasksvc.domain.model.task.remainingEpochSeconds
+import com.xueaaaa.tasksvc.domain.util.formattedDate
+import com.xueaaaa.tasksvc.domain.util.formattedTime
 import com.xueaaaa.tasksvc.ui.components.WeightChip
-import java.time.LocalDateTime
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,53 +65,44 @@ fun ViewTaskSheet(
 
                 Spacer(modifier = Modifier.width(8.dp))
 
-                val now = LocalDateTime.now().atZone(ZoneId.systemDefault()).toEpochSecond()
-                val ddDate = task.deadlineDate.atZone(ZoneId.systemDefault()).toEpochSecond()
-                val createdAt = task.creationDate.atZone(ZoneId.systemDefault()).toEpochSecond()
-                val remain = ddDate - now
-
                 Column(modifier = Modifier.fillMaxWidth(0.75f)) {
-                    LinearProgressIndicator(
-                        progress = {(1 - (remain / (ddDate - createdAt).toFloat())).coerceIn(0f, 1f) },
-                        strokeCap = StrokeCap.Butt,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = task.creationDate.format(
-                                DateTimeFormatter
-                                    .ofLocalizedDate(FormatStyle.MEDIUM)
-                                    .withLocale(Locale.getDefault())
-                            ) + '\n' + task.creationDate.format(DateTimeFormatter
-                                .ofLocalizedTime(FormatStyle.SHORT)
-                                .withLocale(Locale.getDefault())),
-                            style = MaterialTheme.typography.labelSmall,
+                    if (task.remainingEpochSeconds() > 0) {
+                        LinearProgressIndicator(
+                            progress = { task.calculateDeadlineScale() },
+                            strokeCap = StrokeCap.Butt,
+                            modifier = Modifier.fillMaxWidth()
                         )
 
-                        Text(
-                            text = stringResource(R.string.days_left).replace(
-                                "%s",
-                                (remain / 60f / 60f / 24f).toInt().toString()
-                            ),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                        Text(
-                            text = task.deadlineDate.format(
-                                DateTimeFormatter
-                                    .ofLocalizedDate(FormatStyle.MEDIUM)
-                                    .withLocale(Locale.getDefault())
-                            ) + '\n' + task.deadlineDate.format(DateTimeFormatter
-                                .ofLocalizedTime(FormatStyle.SHORT)
-                                .withLocale(Locale.getDefault())),
-                            style = MaterialTheme.typography.labelSmall,
-                            textAlign = TextAlign.End
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = task.creationDate.formattedDate() + '\n' + task.creationDate.formattedTime(),
+                                style = MaterialTheme.typography.labelSmall,
+                            )
+
+                            Text(
+                                text = stringResource(R.string.days_left).replace(
+                                    "%s",
+                                    (task.remainingEpochSeconds() / 60f / 60f / 24f).toInt()
+                                        .toString()
+                                ),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                            Text(
+                                text = task.deadlineDate.formattedDate() + '\n' + task.deadlineDate.formattedTime(),
+                                style = MaterialTheme.typography.labelSmall,
+                                textAlign = TextAlign.End
+                            )
+                        }
                     }
+                    else Text(
+                        text = task.deadlineDate.formattedDate() + " " + task.deadlineDate.formattedTime(),
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.align(Alignment.End)
+                    )
                 }
             }
 
@@ -143,7 +133,8 @@ fun ViewTaskSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = stringResource(R.string.weight) + ":"
+                    text = stringResource(R.string.weight) + ":",
+                    modifier = Modifier.align(Alignment.CenterVertically)
                 )
 
                 Spacer(modifier = Modifier.width(8.dp))

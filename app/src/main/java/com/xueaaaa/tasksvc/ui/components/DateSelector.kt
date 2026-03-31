@@ -24,6 +24,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import com.xueaaaa.tasksvc.R
+import com.xueaaaa.tasksvc.domain.util.formattedDate
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -39,11 +40,7 @@ fun DateSelector(
 ) {
     var showDateModal by remember { mutableStateOf(false) }
     TextField(
-        value = value.format(
-            DateTimeFormatter
-                .ofLocalizedDate(FormatStyle.MEDIUM)
-                .withLocale(Locale.getDefault())
-        ),
+        value = value.formattedDate(),
         label = { Text(text = stringResource(R.string.date)) },
         trailingIcon = {
             Icon(
