@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.xueaaaa.tasksvc.domain.model.task.Task
 import com.xueaaaa.tasksvc.domain.usecase.task.GetTasksUseCase
+import com.xueaaaa.tasksvc.domain.usecase.task.RemoveTaskUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,7 +14,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class OverviewViewModel @Inject constructor(
-    private val getTasksUseCase: GetTasksUseCase
+    private val getTasksUseCase: GetTasksUseCase,
+    private val removeTaskUseCase: RemoveTaskUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(OverviewUiState())
     val uiState = _uiState.asStateFlow()
@@ -27,6 +29,12 @@ class OverviewViewModel @Inject constructor(
                     )
                 }
             }
+        }
+    }
+
+    fun remove(task: Task) {
+        viewModelScope.launch {
+            removeTaskUseCase.invoke(task)
         }
     }
 }

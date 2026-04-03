@@ -120,7 +120,8 @@ fun OverviewScreen(
                         onViewTask = {
                             selectedTask = it
                             viewTaskSheet = true
-                        }
+                        },
+                        onRemoveButtonClick = { viewModel.remove(it) }
                     )
                 }
             }

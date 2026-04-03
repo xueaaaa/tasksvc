@@ -29,8 +29,10 @@
     <string name="critical">Critical</string>
     <string name="ok">OK</string>
     <string name="tasks">Tasks</string>
+    <string name="task_delete_confirm">You are about to delete this task along with all its subtasks. Are you sure you want to do this?</string>
     <string name="days_left">%s days left</string>
     <string name="weight">Weight</string>
+    <string name="subtasks">Subtasks</string>
 
     <string name="subject_name_empty_field_error">Subject name is empty.</string>
     <string name="task_title_empty_field_error">Task title is empty.</string>

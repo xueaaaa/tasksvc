@@ -3,6 +3,7 @@ package com.xueaaaa.tasksvc.data.entity.subtask
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.ForeignKey.Companion.CASCADE
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.xueaaaa.tasksvc.data.entity.task.TaskEntity
 import java.time.LocalDateTime
@@ -16,7 +17,8 @@ import java.time.LocalDateTime
             childColumns = ["taskId"],
             onDelete = CASCADE
         )
-    ]
+    ],
+    indices = [ Index("taskId") ]
 )
 data class SubtaskEntity (
     @PrimaryKey(autoGenerate = true) var id: Int = 0,
