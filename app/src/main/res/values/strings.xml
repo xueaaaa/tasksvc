@@ -21,6 +21,7 @@
     <string name="dismiss">Dismiss</string>
     <string name="close">Close</string>
     <string name="edit_subject">Edit subject</string>
+    <string name="write_subject_name">Write the name of the subject…</string>
     <string name="confirm_action">Confirm action</string>
     <string name="subject_delete_confirm">You are about to remove an item. Are you sure you want to do this?</string>
     <string name="low">Low</string>
@@ -29,6 +30,8 @@
     <string name="critical">Critical</string>
     <string name="ok">OK</string>
     <string name="tasks">Tasks</string>
+    <string name="task_weight">Task weight</string>
+    <string name="write_task_title">Write the title of the task…</string>
     <string name="task_delete_confirm">You are about to delete this task along with all its subtasks. Are you sure you want to do this?</string>
     <string name="days_left">%s days left</string>
     <string name="weight">Weight</string>

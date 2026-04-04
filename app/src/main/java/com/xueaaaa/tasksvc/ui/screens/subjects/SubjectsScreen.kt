@@ -78,6 +78,7 @@ fun SubjectsScreen(
                                 contentDescription = null
                             )
                         },
+                        placeholder = { Text(text = stringResource(R.string.write_subject_name)) },
                         query = uiState.value.searchInput,
                         onQueryChange = { viewModel.onNameInputChange(it) },
                         onSearch = { viewModel.search() },

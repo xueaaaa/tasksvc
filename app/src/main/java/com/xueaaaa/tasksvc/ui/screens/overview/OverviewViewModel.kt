@@ -3,6 +3,7 @@ package com.xueaaaa.tasksvc.ui.screens.overview
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.xueaaaa.tasksvc.domain.model.task.Task
+import com.xueaaaa.tasksvc.domain.usecase.task.EditTaskUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.GetTasksUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.RemoveTaskUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,6 +16,7 @@ import javax.inject.Inject
 @HiltViewModel
 class OverviewViewModel @Inject constructor(
     private val getTasksUseCase: GetTasksUseCase,
+    private val editTaskUseCase: EditTaskUseCase,
     private val removeTaskUseCase: RemoveTaskUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(OverviewUiState())
@@ -29,6 +31,16 @@ class OverviewViewModel @Inject constructor(
                     )
                 }
             }
+        }
+    }
+
+    fun changeCompletedStatus(task: Task) {
+        viewModelScope.launch {
+            editTaskUseCase.edit(
+                task.copy(
+                    completed = !task.completed
+                )
+            )
         }
     }
 

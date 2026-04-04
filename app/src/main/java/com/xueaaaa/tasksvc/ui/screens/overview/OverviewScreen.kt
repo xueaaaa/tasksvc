@@ -99,6 +99,7 @@ fun OverviewScreen(
                                 contentDescription = null
                             )
                         },
+                        placeholder = { Text(text = stringResource(R.string.write_task_title)) },
                         query = "",
                         onQueryChange = {},
                         onSearch = {},
@@ -121,6 +122,7 @@ fun OverviewScreen(
                             selectedTask = it
                             viewTaskSheet = true
                         },
+                        onCheckedChange = { _ -> viewModel.changeCompletedStatus(it) },
                         onRemoveButtonClick = { viewModel.remove(it) }
                     )
                 }

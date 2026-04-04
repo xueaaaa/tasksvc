@@ -99,6 +99,7 @@ fun AddSubjectSheet(
             WeightDropdownSelector(
                 value = uiState.weight,
                 expanded = weightDropdownExpanded,
+                label = { Text(text = stringResource(R.string.subject_weight)) },
                 onExpandedChange = { weightDropdownExpanded = !weightDropdownExpanded },
                 onDismissRequest = { weightDropdownExpanded = false },
                 onWeightChange = { viewModel.onWeightChange(it) },

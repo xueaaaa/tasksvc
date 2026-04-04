@@ -141,6 +141,7 @@ fun AddTaskSheet(
             WeightDropdownSelector(
                 value = uiState.weight,
                 expanded = weightDropdownExpanded,
+                label = { Text(text = stringResource(R.string.task_weight)) },
                 onExpandedChange = { weightDropdownExpanded = !weightDropdownExpanded },
                 onDismissRequest = { weightDropdownExpanded = false },
                 onWeightChange = { viewModel.onWeightChange(it) },

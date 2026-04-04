@@ -18,6 +18,7 @@ import com.xueaaaa.tasksvc.domain.model.weight.Weight
 fun WeightDropdownSelector(
     value: Weight,
     expanded: Boolean,
+    label: @Composable () -> Unit,
     onExpandedChange: (Boolean) -> Unit,
     onDismissRequest: () -> Unit,
     onWeightChange: (Weight) -> Unit,
@@ -35,7 +36,7 @@ fun WeightDropdownSelector(
                 Weight.CRITICAL -> stringResource(R.string.critical)
             },
             onValueChange = {},
-            label = { Text(text = stringResource(R.string.subject_weight)) },
+            label = label,
             trailingIcon = {
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
             },

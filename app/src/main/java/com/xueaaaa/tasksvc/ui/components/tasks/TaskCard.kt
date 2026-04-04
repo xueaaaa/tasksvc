@@ -3,14 +3,17 @@ package com.xueaaaa.tasksvc.ui.components.tasks
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -33,6 +36,7 @@ import com.xueaaaa.tasksvc.ui.components.DropdownButton
 fun TaskCard(
     task: Task,
     onViewTask: () -> Unit,
+    onCheckedChange: (Boolean) -> Unit,
     onRemoveButtonClick: () -> Unit
 ) {
     var actionsExpanded by remember { mutableStateOf(false) }
@@ -91,13 +95,24 @@ fun TaskCard(
                 onClick = onViewTask
             )
     ) {
-        Row(horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(
-                text = task.title,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(8.dp)
-            )
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row() {
+                Checkbox(
+                    checked = task.completed,
+                    onCheckedChange = onCheckedChange
+                )
+
+                Text(
+                    text = task.title,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(8.dp)
+                )
+            }
+
 
             DropdownButton(
                 expanded = actionsExpanded,
@@ -142,6 +157,7 @@ fun TaskCard(
                     }
                 )
             }
+
         }
     }
 }
