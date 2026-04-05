@@ -18,7 +18,7 @@ interface TaskDao {
     @Update
     suspend fun update(task: TaskEntity)
     @Delete
-    suspend fun delete(task:  TaskEntity)
+    suspend fun delete(task: TaskEntity)
     @Transaction
     @Query("SELECT * FROM tasks")
     fun getAll(): Flow<List<TaskWithDependencies>>

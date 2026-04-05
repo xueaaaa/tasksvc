@@ -36,11 +36,15 @@
     <string name="days_left">%s days left</string>
     <string name="weight">Weight</string>
     <string name="subtasks">Subtasks</string>
+    <string name="add_subtask">Add subtask</string>
+    <string name="main_task">Main task</string>
+    <string name="subtask_title">Subtask title</string>
 
     <string name="subject_name_empty_field_error">Subject name is empty.</string>
     <string name="task_title_empty_field_error">Task title is empty.</string>
     <string name="invalid_date_time_error">Invalid date-time value.</string>
     <string name="empty_subject_error">Subject cannot be empty.</string>
+    <string name="empty_task_error">A subtask cannot exist without a main task.</string>
     <string name="insertion_error">Error creating entry. Please, try again.</string>
     <string name="unknown_error">Unknown error.</string>
 </resources>

@@ -49,7 +49,6 @@ fun OverviewScreen(
 ) {
     val uiState = viewModel.uiState.collectAsStateWithLifecycle()
     var viewTaskSheet by remember { mutableStateOf(false) }
-    var viewSubjectSheet by remember { mutableStateOf(false) }
     var selectedTask by remember { mutableStateOf<Task?>(null) }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -61,20 +60,7 @@ fun OverviewScreen(
                 ) {
                     ViewTaskSheet(
                         task = selectedTask!!,
-                        onViewSubject = { viewSubjectSheet = true },
                         onClose = { viewTaskSheet = false }
-                    )
-                }
-            }
-
-            if (viewSubjectSheet) {
-                ModalBottomSheet(
-                    onDismissRequest = { viewSubjectSheet = false },
-                    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-                ) {
-                    ViewSubjectSheet(
-                        subject = selectedTask!!.subject,
-                        onClose = { viewSubjectSheet = false }
                     )
                 }
             }

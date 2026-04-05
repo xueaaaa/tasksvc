@@ -167,7 +167,7 @@ fun AddSubjectSheet(
         TwoButtonsPanel(
             onActionButtonClick = {
                 viewModel.addSubject()
-                if (uiState.state is UiState.Success) onClose()
+                onClose()
             },
             actionButtonLabel = stringResource(R.string.add),
             onDismissButtonClick = onClose,

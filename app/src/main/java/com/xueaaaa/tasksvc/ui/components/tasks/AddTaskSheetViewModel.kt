@@ -97,6 +97,7 @@ class AddTaskSheetViewModel @Inject constructor(
 
             if (result.isSuccess) {
                 _uiState.update {
+                    updateUiState(UiState.Success(Unit))
                     it.copy(
                         title = "",
                         subject = null,
@@ -105,8 +106,6 @@ class AddTaskSheetViewModel @Inject constructor(
                         weight = Weight.LOW
                     )
                 }
-
-                updateUiState(UiState.Success(Unit))
             }
             else updateUiState(UiState.Error(result.exceptionOrNull()!!.message?.toInt()
                 ?: R.string.unknown_error))

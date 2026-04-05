@@ -7,6 +7,7 @@ fun Subtask.toSubtaskEntity() : SubtaskEntity {
     return SubtaskEntity(
         taskId = taskId,
         title = title,
+        creationDate = creationDate,
         deadlineDate = deadlineDate,
         completed = completed,
         comments = comments
@@ -18,6 +19,7 @@ fun SubtaskEntity.toSubtask() : Subtask {
         id = id,
         taskId = taskId,
         title = title,
+        creationDate = creationDate,
         deadlineDate = deadlineDate,
         completed = completed,
         comments = comments

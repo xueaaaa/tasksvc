@@ -48,6 +48,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.xueaaaa.tasksvc.R
+import com.xueaaaa.tasksvc.domain.model.task.Task
 import com.xueaaaa.tasksvc.domain.model.ui.UiState
 import com.xueaaaa.tasksvc.domain.model.weight.Weight
 import com.xueaaaa.tasksvc.ui.components.DateSelector
@@ -180,7 +181,6 @@ fun AddTaskSheet(
         TwoButtonsPanel(
             onActionButtonClick = {
                 viewModel.add()
-                if (uiState.state is UiState.Success) onClose()
             },
             actionButtonLabel = stringResource(R.string.add),
             onDismissButtonClick = onClose,

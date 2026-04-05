@@ -22,7 +22,7 @@ import com.xueaaaa.tasksvc.data.entity.task.TaskEntity
         SubtaskEntity::class,
         TaskEntity::class
                ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 @TypeConverters(

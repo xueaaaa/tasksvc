@@ -7,6 +7,7 @@ data class Subtask(
     val id: Int = 0,
     val taskId: Int,
     val title: String,
+    val creationDate: LocalDateTime,
     val deadlineDate: LocalDateTime,
     val completed: Boolean,
     val comments: List<String>
