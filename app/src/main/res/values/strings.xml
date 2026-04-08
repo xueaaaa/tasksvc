@@ -7,6 +7,7 @@
     <string name="deadline">Deadline</string>
     <string name="date">Date</string>
     <string name="time">Time</string>
+    <string name="edit_task">Edit task</string>
     <string name="subject">Subject</string>
     <string name="empty_subject">Subject not selected</string>
     <string name="subjects">Subjects</string>

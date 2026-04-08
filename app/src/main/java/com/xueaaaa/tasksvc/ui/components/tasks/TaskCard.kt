@@ -15,11 +15,14 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +36,7 @@ import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.domain.model.task.Task
 import com.xueaaaa.tasksvc.ui.components.DropdownButton
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskCard(
     task: Task,
@@ -86,6 +90,18 @@ fun TaskCard(
                 }
             }
         )
+    }
+
+    if (editTaskSheetOpened) {
+        ModalBottomSheet(
+            onDismissRequest = { editTaskSheetOpened = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ) {
+            EditTaskSheet(
+                task = task,
+                onClose = { editTaskSheetOpened = false }
+            )
+        }
     }
 
     Card(
