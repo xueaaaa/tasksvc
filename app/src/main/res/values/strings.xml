@@ -24,7 +24,7 @@
     <string name="edit_subject">Edit subject</string>
     <string name="write_subject_name">Write the name of the subject…</string>
     <string name="confirm_action">Confirm action</string>
-    <string name="subject_delete_confirm">You are about to remove an item. Are you sure you want to do this?</string>
+    <string name="subject_delete_confirm">You are about to remove a subject. Are you sure you want to do this?</string>
     <string name="low">Low</string>
     <string name="medium">Medium</string>
     <string name="high">High</string>
@@ -40,6 +40,7 @@
     <string name="add_subtask">Add subtask</string>
     <string name="main_task">Main task</string>
     <string name="subtask_title">Subtask title</string>
+    <string name="subtask_delete_confirm">You are about to remove a subtask. Are you sure you want to do this?</string>
 
     <string name="subject_name_empty_field_error">Subject name is empty.</string>
     <string name="task_title_empty_field_error">Task title is empty.</string>

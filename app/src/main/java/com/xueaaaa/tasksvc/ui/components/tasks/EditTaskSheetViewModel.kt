@@ -10,6 +10,7 @@ import com.xueaaaa.tasksvc.domain.usecase.subject.GetSubjectsUseCase
 import com.xueaaaa.tasksvc.domain.usecase.subtask.RemoveSubtaskUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.EditTaskUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -67,8 +68,8 @@ class EditTaskSheetViewModel @Inject constructor(
         }
     }
 
-    fun onSubtaskRemove(value: Subtask) {
-        viewModelScope.launch {
+    fun removeSubtask(value: Subtask) {
+        viewModelScope.launch(Dispatchers.IO) {
             removeSubtaskUseCase.invoke(value)
 
             _uiState.update {

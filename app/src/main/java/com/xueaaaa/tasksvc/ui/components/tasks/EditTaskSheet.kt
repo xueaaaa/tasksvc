@@ -12,13 +12,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
@@ -34,13 +41,13 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xueaaaa.tasksvc.R
+import com.xueaaaa.tasksvc.domain.model.subtask.Subtask
 import com.xueaaaa.tasksvc.domain.model.task.Task
 import com.xueaaaa.tasksvc.ui.components.DateSelector
 import com.xueaaaa.tasksvc.ui.components.TimeSelector
 import com.xueaaaa.tasksvc.ui.components.TwoButtonsPanel
 import com.xueaaaa.tasksvc.ui.components.WeightDropdownSelector
 import com.xueaaaa.tasksvc.ui.components.subtasks.AddSubtaskSheet
-import java.time.LocalTime
 import java.time.ZoneId
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,6 +61,8 @@ fun EditTaskSheet(
     var subjectsDropdownExpanded by remember { mutableStateOf(false) }
     var weightDropdownExpanded by remember { mutableStateOf(false) }
     var addSubtaskSheet by remember { mutableStateOf(false) }
+    var deleteSubtaskAlertOpened by remember { mutableStateOf(false) }
+    var selectedSubtask by remember { mutableStateOf<Subtask?>(null) }
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = uiState.deadlineDate.atStartOfDay(ZoneId.systemDefault())
             .toInstant()
@@ -65,6 +74,50 @@ fun EditTaskSheet(
     )
 
     viewModel.loadTask(task)
+
+    if (deleteSubtaskAlertOpened) {
+        AlertDialog(
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+            iconContentColor = MaterialTheme.colorScheme.onErrorContainer,
+            textContentColor = MaterialTheme.colorScheme.onErrorContainer,
+            icon = {
+                Icon(
+                    imageVector = Icons.Outlined.Warning,
+                    contentDescription = null
+                )
+            },
+            title = {
+                Text(text = stringResource(R.string.confirm_action))
+            },
+            text = {
+                Text(text = stringResource(R.string.task_delete_confirm))
+            },
+            onDismissRequest = { deleteSubtaskAlertOpened = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.removeSubtask(selectedSubtask!!)
+                        deleteSubtaskAlertOpened = false
+                    }
+                ) {
+                    Text(
+                        text = stringResource(R.string.remove),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { deleteSubtaskAlertOpened = false }
+                ) {
+                    Text(
+                        text = stringResource(R.string.dismiss),
+                        color = MaterialTheme.colorScheme.onErrorContainer
+                    )
+                }
+            }
+        )
+    }
 
     if (addSubtaskSheet) {
         AddSubtaskSheet(
@@ -192,7 +245,27 @@ fun EditTaskSheet(
                     .fillMaxWidth()
             ) {
                 items(uiState.subtasks) {
-                    Text(text = it.title)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = it.title,
+                            modifier = Modifier.align(Alignment.CenterVertically)
+                        )
+
+                        IconButton(
+                            onClick = {
+                                selectedSubtask = it
+                                deleteSubtaskAlertOpened = true
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Remove,
+                                contentDescription = null
+                            )
+                        }
+                    }
                 }
             }
 
