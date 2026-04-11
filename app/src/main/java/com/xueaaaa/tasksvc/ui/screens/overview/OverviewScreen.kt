@@ -2,9 +2,7 @@ package com.xueaaaa.tasksvc.ui.screens.overview
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -13,9 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -30,15 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.domain.model.task.Task
-import com.xueaaaa.tasksvc.ui.components.subjects.ViewSubjectSheet
 import com.xueaaaa.tasksvc.ui.components.tasks.TaskCard
 import com.xueaaaa.tasksvc.ui.components.tasks.ViewTaskSheet
 
@@ -49,7 +42,8 @@ fun OverviewScreen(
 ) {
     val uiState = viewModel.uiState.collectAsStateWithLifecycle()
     var viewTaskSheet by remember { mutableStateOf(false) }
-    var selectedTask by remember { mutableStateOf<Task?>(null) }
+    var selectedTaskId by remember { mutableStateOf(0) }
+    val selectedTask = uiState.value.tasks.find { it.id == selectedTaskId }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -58,8 +52,12 @@ fun OverviewScreen(
                     onDismissRequest = { viewTaskSheet = false },
                     sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
                 ) {
+
+
                     ViewTaskSheet(
                         task = selectedTask!!,
+                        onSubtaskChekedChange = { viewModel.changeSubtaskCompletedStatus(it) },
+                        onSubtaskRemoveButtonClick = { viewModel.removeSubtask(it) },
                         onClose = { viewTaskSheet = false }
                     )
                 }
@@ -105,11 +103,11 @@ fun OverviewScreen(
                     TaskCard(
                         task = it,
                         onViewTask = {
-                            selectedTask = it
+                            selectedTaskId = it.id
                             viewTaskSheet = true
                         },
-                        onCheckedChange = { _ -> viewModel.changeCompletedStatus(it) },
-                        onRemoveButtonClick = { viewModel.remove(it) }
+                        onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
+                        onRemoveButtonClick = { viewModel.removeTask(it) }
                     )
                 }
             }

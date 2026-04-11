@@ -62,7 +62,7 @@ class AddSubtaskSheetViewModel @Inject constructor(
         }
     }
 
-    fun add(onSubtaskAdded: (Subtask) -> Unit) {
+    fun add() {
         viewModelScope.launch(Dispatchers.IO) {
             val state = uiState.value
 
@@ -81,7 +81,6 @@ class AddSubtaskSheetViewModel @Inject constructor(
                         deadlineTime = LocalTime.now(),
                     )
                 }
-                onSubtaskAdded(result.getOrNull()!!)
             } else updateUiState(
                 UiState.Error(
                     result.exceptionOrNull()!!.message?.toInt()

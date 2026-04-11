@@ -35,7 +35,6 @@ import java.time.LocalTime
 @Composable
 fun AddSubtaskSheet(
     task: Task,
-    onSubtaskAdded: (Subtask) -> Unit,
     onClose: () -> Unit,
     viewModel: AddSubtaskSheetViewModel = hiltViewModel()
 ) {
@@ -116,7 +115,7 @@ fun AddSubtaskSheet(
 
         TwoButtonsPanel(
             onActionButtonClick = {
-                viewModel.add(onSubtaskAdded)
+                viewModel.add()
                 onClose()
             },
             actionButtonLabel = stringResource(R.string.add),

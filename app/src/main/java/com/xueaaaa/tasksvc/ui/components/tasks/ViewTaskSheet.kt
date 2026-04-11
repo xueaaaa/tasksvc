@@ -50,6 +50,8 @@ import com.xueaaaa.tasksvc.domain.util.formattedTime
 import com.xueaaaa.tasksvc.ui.components.WeightChip
 import com.xueaaaa.tasksvc.ui.components.subjects.ViewSubjectSheet
 import com.xueaaaa.tasksvc.ui.components.subtasks.AddSubtaskSheet
+import com.xueaaaa.tasksvc.ui.components.subtasks.SubtaskCard
+import com.xueaaaa.tasksvc.ui.components.subtasks.ViewSubtaskSheet
 import com.xueaaaa.tasksvc.ui.theme.TasksvcTheme
 import java.time.LocalDateTime
 
@@ -57,11 +59,14 @@ import java.time.LocalDateTime
 @Composable
 fun ViewTaskSheet(
     task: Task,
+    onSubtaskChekedChange: (Subtask) -> Unit,
+    onSubtaskRemoveButtonClick: (Subtask) -> Unit,
     onClose: () -> Unit
 ) {
     var addSubtaskSheet by remember { mutableStateOf(false) }
     var viewSubjectSheet by remember { mutableStateOf(false) }
-    var subtasks by remember { mutableStateOf(task.subtasks) }
+    var viewSubtaskSheet by remember { mutableStateOf(false) }
+    var selectedSubtask by remember { mutableStateOf<Subtask?>(null) }
 
     if (addSubtaskSheet) {
         ModalBottomSheet(
@@ -70,7 +75,6 @@ fun ViewTaskSheet(
         ) {
             AddSubtaskSheet(
                 task = task,
-                onSubtaskAdded = { subtasks = subtasks + it },
                 onClose = { addSubtaskSheet = false }
             )
         }
@@ -84,6 +88,18 @@ fun ViewTaskSheet(
             ViewSubjectSheet(
                 subject = task.subject,
                 onClose = { viewSubjectSheet = false }
+            )
+        }
+    }
+
+    if (viewSubtaskSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { viewSubtaskSheet = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
+        ) {
+            ViewSubtaskSheet(
+                subtask = selectedSubtask!!,
+                onClose = { viewSubtaskSheet = false }
             )
         }
     }
@@ -209,11 +225,19 @@ fun ViewTaskSheet(
 
             LazyColumn(
                 modifier = Modifier
-                    .heightIn(max = 200.dp)
+                    .heightIn(max = 400.dp)
                     .fillMaxWidth()
             ) {
-                items(subtasks) {
-                    Text(text = it.title)
+                items(task.subtasks) {
+                    SubtaskCard(
+                        subtask = it,
+                        onViewSubtask = {
+                            selectedSubtask = it
+                            viewSubtaskSheet = true
+                        },
+                        onCheckedChange = onSubtaskChekedChange,
+                        onRemoveButtonClick = onSubtaskRemoveButtonClick
+                    )
                 }
             }
 
@@ -232,41 +256,6 @@ fun ViewTaskSheet(
             modifier = Modifier.align(Alignment.CenterHorizontally)
         ) {
             Text(text = stringResource(R.string.close))
-        }
-    }
-}
-
-@Composable
-@Preview
-fun ViewTaskSheetPreview() {
-    TasksvcTheme() {
-        Surface() {
-            ViewTaskSheet(
-                task = Task(
-                    id = 1,
-                    title = "Test task",
-                    subject = Subject(
-                        name = "Test subject",
-                        weight = Weight.MEDIUM,
-                        teachers = listOf()
-                    ),
-                    creationDate = LocalDateTime.of(2025, 1, 1, 12, 0),
-                    deadlineDate = LocalDateTime.of(2027, 1, 1, 12, 0),
-                    weight = Weight.CRITICAL,
-                    subtasks = listOf(
-                        Subtask(
-                            taskId = 1,
-                            title = "Test subtask",
-                            creationDate = LocalDateTime.now(),
-                            deadlineDate = LocalDateTime.now().plusDays(10),
-                            completed = false,
-                            comments = listOf()
-                        )
-                    ),
-                    completed = false,
-                    comments = listOf()
-                ),
-            ) { }
         }
     }
 }

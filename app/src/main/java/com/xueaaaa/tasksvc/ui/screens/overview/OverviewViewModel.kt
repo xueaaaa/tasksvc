@@ -2,11 +2,15 @@ package com.xueaaaa.tasksvc.ui.screens.overview
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.xueaaaa.tasksvc.domain.model.subtask.Subtask
 import com.xueaaaa.tasksvc.domain.model.task.Task
+import com.xueaaaa.tasksvc.domain.usecase.subtask.EditSubtaskUseCase
+import com.xueaaaa.tasksvc.domain.usecase.subtask.RemoveSubtaskUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.EditTaskUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.GetTasksUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.RemoveTaskUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -17,7 +21,9 @@ import javax.inject.Inject
 class OverviewViewModel @Inject constructor(
     private val getTasksUseCase: GetTasksUseCase,
     private val editTaskUseCase: EditTaskUseCase,
-    private val removeTaskUseCase: RemoveTaskUseCase
+    private val editSubtaskUseCase: EditSubtaskUseCase,
+    private val removeTaskUseCase: RemoveTaskUseCase,
+    private val removeSubtaskUseCase: RemoveSubtaskUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(OverviewUiState())
     val uiState = _uiState.asStateFlow()
@@ -34,7 +40,7 @@ class OverviewViewModel @Inject constructor(
         }
     }
 
-    fun changeCompletedStatus(task: Task) {
+    fun changeTaskCompletedStatus(task: Task) {
         viewModelScope.launch {
             editTaskUseCase.edit(
                 task.copy(
@@ -44,9 +50,25 @@ class OverviewViewModel @Inject constructor(
         }
     }
 
-    fun remove(task: Task) {
+    fun changeSubtaskCompletedStatus(subtask: Subtask) {
+        viewModelScope.launch(Dispatchers.IO) {
+            editSubtaskUseCase.edit(
+                subtask.copy(
+                    completed = !subtask.completed
+                )
+            )
+        }
+    }
+
+    fun removeTask(task: Task) {
         viewModelScope.launch {
             removeTaskUseCase.invoke(task)
+        }
+    }
+
+    fun removeSubtask(subtask: Subtask) {
+        viewModelScope.launch(Dispatchers.IO) {
+            removeSubtaskUseCase.invoke(subtask)
         }
     }
 }

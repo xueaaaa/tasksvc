@@ -9,6 +9,7 @@ import com.xueaaaa.tasksvc.domain.model.weight.Weight
 import com.xueaaaa.tasksvc.domain.usecase.subject.GetSubjectsUseCase
 import com.xueaaaa.tasksvc.domain.usecase.subtask.RemoveSubtaskUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.EditTaskUseCase
+import com.xueaaaa.tasksvc.domain.usecase.task.GetTaskUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,6 +25,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class EditTaskSheetViewModel @Inject constructor(
+    private val getTaskUseCase: GetTaskUseCase,
     private val editTaskUseCase: EditTaskUseCase,
     private val getSubjectsUseCase: GetSubjectsUseCase,
     private val removeSubtaskUseCase: RemoveSubtaskUseCase
@@ -43,40 +45,28 @@ class EditTaskSheetViewModel @Inject constructor(
         }
     }
 
-    fun loadTask(task: Task) {
-        if (uiState.value.id != 0) return;
-
-        _uiState.update {
-            it.copy(
-                id = task.id,
-                task = task,
-                title = task.title,
-                subject = task.subject,
-                subtasks = task.subtasks,
-                deadlineDate = task.deadlineDate.toLocalDate(),
-                deadlineTime = task.deadlineDate.toLocalTime(),
-                weight = task.weight
-            )
-        }
-    }
-
-    fun onSubtaskAdded(value: Subtask) {
-        _uiState.update {
-            it.copy(
-                subtasks = uiState.value.subtasks + value
-            )
+    fun observeTask(id: Int) {
+        viewModelScope.launch {
+            getTaskUseCase.byId(id).collect { task ->
+                _uiState.update {
+                    it.copy(
+                        id = task.id,
+                        task = task,
+                        title = task.title,
+                        subject = task.subject,
+                        subtasks = task.subtasks,
+                        deadlineDate = task.deadlineDate.toLocalDate(),
+                        deadlineTime = task.deadlineDate.toLocalTime(),
+                        weight = task.weight
+                    )
+                }
+            }
         }
     }
 
     fun removeSubtask(value: Subtask) {
         viewModelScope.launch(Dispatchers.IO) {
             removeSubtaskUseCase.invoke(value)
-
-            _uiState.update {
-                it.copy(
-                    subtasks = uiState.value.subtasks - value
-                )
-            }
         }
     }
 

@@ -30,6 +30,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,7 +74,9 @@ fun EditTaskSheet(
         initialMinute = uiState.deadlineTime.minute
     )
 
-    viewModel.loadTask(task)
+    LaunchedEffect(task.id) {
+        viewModel.observeTask(task.id)
+    }
 
     if (deleteSubtaskAlertOpened) {
         AlertDialog(
@@ -122,7 +125,6 @@ fun EditTaskSheet(
     if (addSubtaskSheet) {
         AddSubtaskSheet(
             task = task,
-            onSubtaskAdded = { viewModel.onSubtaskAdded(it) },
             onClose = { addSubtaskSheet = false }
         )
     }

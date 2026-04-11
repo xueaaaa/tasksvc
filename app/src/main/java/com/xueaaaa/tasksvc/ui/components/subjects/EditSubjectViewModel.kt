@@ -60,8 +60,6 @@ class EditSubjectViewModel @Inject constructor(
     }
 
     fun loadSubject(subject: Subject) {
-        if (_uiState.value.id != 0) return
-
         _uiState.update {
             it.copy(
                 id = subject.id,

@@ -5,6 +5,7 @@ import com.xueaaaa.tasksvc.domain.model.subtask.Subtask
 
 fun Subtask.toSubtaskEntity() : SubtaskEntity {
     return SubtaskEntity(
+        id = id,
         taskId = taskId,
         title = title,
         creationDate = creationDate,
