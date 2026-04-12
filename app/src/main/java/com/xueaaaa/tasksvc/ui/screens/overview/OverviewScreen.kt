@@ -84,9 +84,9 @@ fun OverviewScreen(
                             )
                         },
                         placeholder = { Text(text = stringResource(R.string.write_task_title)) },
-                        query = "",
-                        onQueryChange = {},
-                        onSearch = {},
+                        query = uiState.value.searchInput,
+                        onQueryChange = { viewModel.onSearchInputChange(it) },
+                        onSearch = { viewModel.search() },
                         expanded = false,
                         onExpandedChange = {}
                     )

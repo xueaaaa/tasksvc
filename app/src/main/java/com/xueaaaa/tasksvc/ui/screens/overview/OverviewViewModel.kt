@@ -9,6 +9,7 @@ import com.xueaaaa.tasksvc.domain.usecase.subtask.RemoveSubtaskUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.EditTaskUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.GetTasksUseCase
 import com.xueaaaa.tasksvc.domain.usecase.task.RemoveTaskUseCase
+import com.xueaaaa.tasksvc.domain.usecase.task.SearchTasksUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +21,7 @@ import javax.inject.Inject
 @HiltViewModel
 class OverviewViewModel @Inject constructor(
     private val getTasksUseCase: GetTasksUseCase,
+    private val searchTasksUseCase: SearchTasksUseCase,
     private val editTaskUseCase: EditTaskUseCase,
     private val editSubtaskUseCase: EditSubtaskUseCase,
     private val removeTaskUseCase: RemoveTaskUseCase,
@@ -34,6 +36,26 @@ class OverviewViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         tasks = new
+                    )
+                }
+            }
+        }
+    }
+
+    fun onSearchInputChange(value: String) {
+        _uiState.update {
+            it.copy(
+                searchInput = value
+            )
+        }
+    }
+
+    fun search() {
+        viewModelScope.launch {
+            searchTasksUseCase.invoke(uiState.value.searchInput).collect { searched ->
+                _uiState.update {
+                    it.copy(
+                        tasks = searched
                     )
                 }
             }
@@ -74,5 +96,6 @@ class OverviewViewModel @Inject constructor(
 }
 
 data class OverviewUiState(
+    val searchInput: String = "",
     val tasks: List<Task> = listOf()
 )

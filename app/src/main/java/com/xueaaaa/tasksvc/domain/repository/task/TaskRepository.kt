@@ -9,4 +9,6 @@ interface TaskRepository {
     suspend fun delete(task: Task)
     fun getAll() : Flow<List<Task>>
     fun getById(id: Int) : Flow<Task>
+    fun getByTitle(title: String): Flow<Task>
+    fun getByTitlePart(titlePart: String): Flow<List<Task>>
 }

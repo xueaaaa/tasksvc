@@ -49,14 +49,14 @@ class SubjectsViewModel @Inject constructor(
 
     fun search() {
         viewModelScope.launch {
-        searchSubjectsUseCase.invoke(uiState.value.searchInput).collect { searched ->
-            _uiState.update {
-                it.copy(
-                    subjects = searched
-                )
+            searchSubjectsUseCase.invoke(uiState.value.searchInput).collect { searched ->
+                _uiState.update {
+                    it.copy(
+                        subjects = searched
+                    )
+                }
             }
         }
-    }
     }
 
     fun remove(subject: Subject) {

@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy.Companion.IGNORE
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
+import com.xueaaaa.tasksvc.data.entity.subject.SubjectEntity
 import com.xueaaaa.tasksvc.data.entity.task.TaskEntity
 import com.xueaaaa.tasksvc.data.entity.task.TaskWithDependencies
 import kotlinx.coroutines.flow.Flow
@@ -25,5 +26,8 @@ interface TaskDao {
     @Transaction
     @Query("SELECT * FROM tasks WHERE id = :id")
     fun getById(id: Int): Flow<TaskWithDependencies>
-
+    @Query ("SELECT * FROM tasks WHERE title = :title")
+    fun getByTitle(title: String): Flow<TaskWithDependencies>
+    @Query("SELECT * FROM tasks WHERE title LIKE '%' || :titlePart || '%'")
+    fun getByTitlePart(titlePart: String): Flow<List<TaskWithDependencies>>
 }

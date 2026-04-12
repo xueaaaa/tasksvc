@@ -8,6 +8,7 @@ import com.xueaaaa.tasksvc.domain.repository.task.TaskRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+import kotlin.collections.map
 
 class TaskRepositoryImpl @Inject constructor(
     private val taskDao: TaskDao
@@ -30,5 +31,13 @@ class TaskRepositoryImpl @Inject constructor(
 
     override fun getById(id: Int): Flow<Task> {
         return taskDao.getById(id).map { it.toTask() }
+    }
+
+    override fun getByTitle(title: String): Flow<Task> {
+        return taskDao.getByTitle(title).map { it.toTask() }
+    }
+
+    override fun getByTitlePart(titlePart: String): Flow<List<Task>> {
+        return taskDao.getByTitlePart(titlePart).map { list -> list.map { it.toTask() } }
     }
 }
