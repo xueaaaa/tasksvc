@@ -52,8 +52,6 @@ fun OverviewScreen(
                     onDismissRequest = { viewTaskSheet = false },
                     sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
                 ) {
-
-
                     ViewTaskSheet(
                         task = selectedTask!!,
                         onSubtaskChekedChange = { viewModel.changeSubtaskCompletedStatus(it) },

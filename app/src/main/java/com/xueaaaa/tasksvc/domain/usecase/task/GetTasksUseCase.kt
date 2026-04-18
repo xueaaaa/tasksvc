@@ -14,7 +14,8 @@ class GetTasksUseCase @Inject constructor(
         return repo.getAll()
             .map { list ->
                 list.sortedWith(
-                    compareByDescending<Task> { it.calculateDeadlineScale() }
+                    compareBy<Task> { it.completed }
+                        .thenByDescending{ it.calculateDeadlineScale() }
                         .thenBy { it.title }
                 )
             }

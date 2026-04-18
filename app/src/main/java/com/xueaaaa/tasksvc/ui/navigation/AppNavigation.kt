@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.outlined.Book
+import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,6 +35,7 @@ import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.ui.components.BottomNavBar
 import com.xueaaaa.tasksvc.ui.components.subjects.AddSubjectSheet
 import com.xueaaaa.tasksvc.ui.components.tasks.AddTaskSheet
+import com.xueaaaa.tasksvc.ui.screens.calendar.CalendarScreen
 import com.xueaaaa.tasksvc.ui.screens.overview.OverviewScreen
 import com.xueaaaa.tasksvc.ui.screens.subjects.SubjectsScreen
 
@@ -52,6 +55,12 @@ fun AppNavigation(
             unselectedIcon = Icons.Outlined.Visibility,
             selectedIcon = Icons.Filled.Visibility,
             screen = Screens.OVERVIEW
+        ),
+        BottomNavItem(
+            titleId = R.string.calendar,
+            unselectedIcon = Icons.Outlined.CalendarToday,
+            selectedIcon = Icons.Filled.CalendarToday,
+            screen = Screens.CALENDAR
         ),
         BottomNavItem(
             titleId = R.string.subjects,
@@ -135,6 +144,10 @@ fun AppNavigation(
             ) {
                 composable(Screens.OVERVIEW.name) {
                     OverviewScreen()
+                }
+
+                composable(Screens.CALENDAR.name) {
+                    CalendarScreen()
                 }
 
                 composable(Screens.SUBJECTS.name) {
