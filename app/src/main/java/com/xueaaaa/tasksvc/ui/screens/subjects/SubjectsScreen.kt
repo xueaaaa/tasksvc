@@ -58,7 +58,7 @@ fun SubjectsScreen(
     if (viewSubjectSheetOpened && selectedSubject != null) {
         ModalBottomSheet(
             onDismissRequest = { viewSubjectSheetOpened = false },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
         ) {
             ViewSubjectSheet(
                 subject = selectedSubject!!,

@@ -2,6 +2,7 @@ package com.xueaaaa.tasksvc.ui.components.subjects
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.domain.model.subject.Subject
 import com.xueaaaa.tasksvc.domain.model.weight.Weight
+import com.xueaaaa.tasksvc.ui.components.WeightChip
 
 @Composable
 fun ViewSubjectSheet(subject: Subject,
@@ -37,21 +39,23 @@ fun ViewSubjectSheet(subject: Subject,
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Text(
-                text = stringResource(R.string.subject_weight) + ": " +
-                        when (subject.weight) {
-                            Weight.LOW -> stringResource(R.string.low).replaceFirstChar({ it.lowercase() })
-                            Weight.MEDIUM -> stringResource(R.string.medium).replaceFirstChar({ it.lowercase() })
-                            Weight.HIGH -> stringResource(R.string.high).replaceFirstChar({ it.lowercase() })
-                            Weight.CRITICAL -> stringResource(R.string.critical).replaceFirstChar({ it.lowercase() })
-                        }
-            )
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = stringResource(R.string.subject_weight) + ": ",
+                    modifier = Modifier.align(Alignment.CenterVertically)
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                WeightChip(weight = subject.weight)
+            }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = stringResource(R.string.teachers) + ": ",
-                style = MaterialTheme.typography.displaySmall
+                style = MaterialTheme.typography.labelMedium
             )
 
             Spacer(modifier = Modifier.height(8.dp))
