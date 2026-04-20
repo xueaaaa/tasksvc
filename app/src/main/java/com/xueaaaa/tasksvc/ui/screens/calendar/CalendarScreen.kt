@@ -33,6 +33,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.xueaaaa.tasksvc.ui.components.subtasks.SubtaskCard
+import com.xueaaaa.tasksvc.ui.components.subtasks.ViewSubtaskSheet
 import com.xueaaaa.tasksvc.ui.components.tasks.TaskCard
 import com.xueaaaa.tasksvc.ui.components.tasks.ViewTaskSheet
 import io.github.boguszpawlowski.composecalendar.SelectableCalendar
@@ -52,8 +54,11 @@ fun CalendarScreen(
     val uiState = viewModel.uiState.collectAsStateWithLifecycle()
     val calendarState = rememberSelectableCalendarState()
     var viewTaskSheet by remember { mutableStateOf(false) }
+    var viewSubtaskSheet by remember { mutableStateOf(false) }
     var selectedTaskId by remember { mutableStateOf(0) }
-    val selectedTask = uiState.value.tasks.find { it.id == selectedTaskId }
+    var selectedSubtaskId by remember { mutableStateOf(0) }
+    val selectedTask = uiState.value.selectedDateTasks.find { it.id == selectedTaskId }
+    val selectedSubtask = uiState.value.selectedDateSubtasks.find { it.id == selectedSubtaskId }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -75,6 +80,17 @@ fun CalendarScreen(
                 }
             }
 
+            if (viewSubtaskSheet) {
+                ModalBottomSheet(
+                    onDismissRequest = { viewSubtaskSheet = false },
+                    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                ) {
+                    ViewSubtaskSheet(
+                        subtask = selectedSubtask!!,
+                        onClose = { viewSubtaskSheet = false }
+                    )
+                }
+            }
 
             SelectableCalendar(
                 calendarState = calendarState,
@@ -122,6 +138,15 @@ fun CalendarScreen(
                         },
                         onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
                         onRemoveButtonClick = { viewModel.removeTask(it) }
+                    )
+                }
+
+                items(uiState.value.selectedDateSubtasks) {
+                    SubtaskCard(
+                        subtask = it,
+                        onViewSubtask = { },
+                        onCheckedChange = { viewModel.changeSubtaskCompletedStatus(it) },
+                        onRemoveButtonClick = { viewModel.removeSubtask(it) },
                     )
                 }
             }

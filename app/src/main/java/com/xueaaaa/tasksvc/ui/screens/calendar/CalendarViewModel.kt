@@ -48,6 +48,7 @@ class CalendarViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         selectedDateTasks = new.filter { task -> task.deadlineDate.toLocalDate() == date },
+                        selectedDateSubtasks = new.flatMap { task -> task.subtasks.filter { subtask -> subtask.deadlineDate.toLocalDate() == date } },
                         selectedDate = date
                     )
                 }
@@ -92,4 +93,5 @@ data class CalendarUiState(
     val tasks: List<Task> = listOf(),
     val selectedDate: LocalDate = LocalDate.now(),
     val selectedDateTasks: List<Task> = listOf(),
+    val selectedDateSubtasks: List<Subtask> = listOf()
 )

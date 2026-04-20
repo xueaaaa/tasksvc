@@ -48,7 +48,7 @@ fun SubtaskCard(
     subtask: Subtask,
     onViewSubtask: () -> Unit,
     onCheckedChange: (Subtask) -> Unit,
-    onRemoveButtonClick: (Subtask) -> Unit
+    onRemoveButtonClick: (Subtask) -> Unit,
 ) {
     var actionsExpanded by remember { mutableStateOf(false) }
     var editSubtaskSheetOpened by remember { mutableStateOf(false) }
@@ -112,7 +112,7 @@ fun SubtaskCard(
 
     Box(
         modifier = Modifier
-            .padding(4.dp)
+            .padding(16.dp)
             .fillMaxWidth()
             .clickable(
                 onClick = onViewSubtask
