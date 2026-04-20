@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,14 +15,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,18 +29,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.xueaaaa.tasksvc.R
-import com.xueaaaa.tasksvc.domain.model.subject.Subject
 import com.xueaaaa.tasksvc.domain.model.subtask.Subtask
 import com.xueaaaa.tasksvc.domain.model.task.Task
 import com.xueaaaa.tasksvc.domain.model.task.calculateDeadlineScale
 import com.xueaaaa.tasksvc.domain.model.task.remainingEpochSeconds
-import com.xueaaaa.tasksvc.domain.model.weight.Weight
 import com.xueaaaa.tasksvc.domain.util.formattedDate
 import com.xueaaaa.tasksvc.domain.util.formattedTime
 import com.xueaaaa.tasksvc.ui.components.WeightChip
@@ -52,14 +44,12 @@ import com.xueaaaa.tasksvc.ui.components.subjects.ViewSubjectSheet
 import com.xueaaaa.tasksvc.ui.components.subtasks.AddSubtaskSheet
 import com.xueaaaa.tasksvc.ui.components.subtasks.SubtaskCard
 import com.xueaaaa.tasksvc.ui.components.subtasks.ViewSubtaskSheet
-import com.xueaaaa.tasksvc.ui.theme.TasksvcTheme
-import java.time.LocalDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ViewTaskSheet(
     task: Task,
-    onSubtaskChekedChange: (Subtask) -> Unit,
+    onSubtaskCheckedChange: (Subtask) -> Unit,
     onSubtaskRemoveButtonClick: (Subtask) -> Unit,
     onClose: () -> Unit
 ) {
@@ -235,7 +225,7 @@ fun ViewTaskSheet(
                             selectedSubtask = it
                             viewSubtaskSheet = true
                         },
-                        onCheckedChange = onSubtaskChekedChange,
+                        onCheckedChange = onSubtaskCheckedChange,
                         onRemoveButtonClick = onSubtaskRemoveButtonClick
                     )
                 }

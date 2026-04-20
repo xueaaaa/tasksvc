@@ -2,6 +2,7 @@ package com.xueaaaa.tasksvc.ui.screens.overview
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,7 +13,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SearchBar
@@ -27,11 +30,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xueaaaa.tasksvc.R
-import com.xueaaaa.tasksvc.domain.model.task.Task
+import com.xueaaaa.tasksvc.ui.components.subtasks.SubtaskCard
 import com.xueaaaa.tasksvc.ui.components.tasks.TaskCard
 import com.xueaaaa.tasksvc.ui.components.tasks.ViewTaskSheet
 
@@ -46,7 +51,10 @@ fun OverviewScreen(
     val selectedTask = uiState.value.tasks.find { it.id == selectedTaskId }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier
+            .fillMaxSize()
+            .padding(8.dp)
+        ) {
             if(viewTaskSheet) {
                 ModalBottomSheet(
                     onDismissRequest = { viewTaskSheet = false },
@@ -54,49 +62,112 @@ fun OverviewScreen(
                 ) {
                     ViewTaskSheet(
                         task = selectedTask!!,
-                        onSubtaskChekedChange = { viewModel.changeSubtaskCompletedStatus(it) },
+                        onSubtaskCheckedChange = { viewModel.changeSubtaskCompletedStatus(it) },
                         onSubtaskRemoveButtonClick = { viewModel.removeSubtask(it) },
                         onClose = { viewTaskSheet = false }
                     )
                 }
             }
 
-            Text(
-                text = stringResource(R.string.tasks),
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(top = 8.dp)
-            )
+            LazyColumn(modifier = Modifier.fillMaxWidth()) {
+                item {
+                    Text(
+                        text = stringResource(R.string.today),
+                        style = MaterialTheme.typography.displaySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
-            SearchBar(
-                inputField = @Composable {
-                    SearchBarDefaults.InputField(
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Filled.Search,
-                                contentDescription = null
+                    val tasksCount = uiState.value.todayTasks.count()
+                    val subtasksCount = uiState.value.todaySubtasks.count()
+                    val completedTasksCount = uiState.value.todayTasks.count { it.completed }
+                    val completedSubtasksCount = uiState.value.todaySubtasks.count { it.completed }
+                    LinearProgressIndicator(
+                        progress = {
+                            if (tasksCount + subtasksCount > 0)
+                                ((completedTasksCount + completedSubtasksCount) / (tasksCount + subtasksCount).toFloat()).coerceIn(
+                                    0f,
+                                    1f
+                                )
+                            else 1f
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Text(
+                        text = (completedTasksCount + completedSubtasksCount).toString() + " / " + (tasksCount + subtasksCount).toString(),
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
+                items(uiState.value.todayTasks) {
+                    TaskCard(
+                        task = it,
+                        onViewTask = {
+                            selectedTaskId = it.id
+                            viewTaskSheet = true
+                        },
+                        onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
+                        onRemoveButtonClick = { viewModel.removeTask(it) }
+                    )
+                }
+
+                items(uiState.value.todaySubtasks) {
+                    SubtaskCard(
+                        subtask = it,
+                        onViewSubtask = { },
+                        onCheckedChange = { _ -> viewModel.changeSubtaskCompletedStatus(it) },
+                        onRemoveButtonClick = { viewModel.removeSubtask(it) }
+                    )
+                }
+
+                item {
+                    Spacer(modifier = Modifier.height(24.dp))
+                    HorizontalDivider()
+                    Spacer(modifier = Modifier.height(24.dp))
+
+                    Text(
+                        text = stringResource(R.string.tasks),
+                        style = MaterialTheme.typography.displaySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    SearchBar(
+                        inputField = @Composable {
+                            SearchBarDefaults.InputField(
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Filled.Search,
+                                        contentDescription = null
+                                    )
+                                },
+                                placeholder = { Text(text = stringResource(R.string.write_task_title)) },
+                                query = uiState.value.searchInput,
+                                onQueryChange = { viewModel.onSearchInputChange(it) },
+                                onSearch = { viewModel.search() },
+                                expanded = false,
+                                onExpandedChange = {}
                             )
                         },
-                        placeholder = { Text(text = stringResource(R.string.write_task_title)) },
-                        query = uiState.value.searchInput,
-                        onQueryChange = { viewModel.onSearchInputChange(it) },
-                        onSearch = { viewModel.search() },
                         expanded = false,
-                        onExpandedChange = {}
-                    )
-                },
-                expanded = false,
-                onExpandedChange = {},
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(8.dp, 0.dp, 8.dp, 12.dp)
-            ) { }
+                        onExpandedChange = {},
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(8.dp, 0.dp, 8.dp, 12.dp)
+                    ) { }
+                }
 
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
                 items(uiState.value.tasks) {
                     TaskCard(
                         task = it,

@@ -35,7 +35,8 @@ class CalendarViewModel @Inject constructor(
             getTasksUseCase.invoke().collect { new ->
                 _uiState.update {
                     it.copy(
-                        tasks = new
+                        tasks = new,
+                        subtasks = new.flatMap { task -> task.subtasks }
                     )
                 }
             }
@@ -91,6 +92,7 @@ class CalendarViewModel @Inject constructor(
 
 data class CalendarUiState(
     val tasks: List<Task> = listOf(),
+    val subtasks: List<Subtask> = listOf(),
     val selectedDate: LocalDate = LocalDate.now(),
     val selectedDateTasks: List<Task> = listOf(),
     val selectedDateSubtasks: List<Subtask> = listOf()

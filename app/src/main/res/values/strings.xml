@@ -43,6 +43,7 @@
     <string name="subtask_delete_confirm">You are about to remove a subtask. Are you sure you want to do this?</string>
     <string name="edit_subtask">Edit subtask</string>
     <string name="calendar">Calendar</string>
+    <string name="today">Today</string>
 
     <string name="subject_name_empty_field_error">Subject name is empty.</string>
     <string name="task_title_empty_field_error">Task title is empty.</string>

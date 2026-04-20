@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import javax.inject.Inject
 
 @HiltViewModel
@@ -35,7 +36,9 @@ class OverviewViewModel @Inject constructor(
             getTasksUseCase.invoke().collect { new ->
                 _uiState.update {
                     it.copy(
-                        tasks = new
+                        tasks = new,
+                        todayTasks = new.filter { task -> task.deadlineDate.toLocalDate() == LocalDate.now() },
+                        todaySubtasks = new.flatMap { task -> task.subtasks.filter { subtask -> subtask.deadlineDate.toLocalDate() == LocalDate.now() } }
                     )
                 }
             }
@@ -97,5 +100,7 @@ class OverviewViewModel @Inject constructor(
 
 data class OverviewUiState(
     val searchInput: String = "",
-    val tasks: List<Task> = listOf()
+    val tasks: List<Task> = listOf(),
+    val todayTasks: List<Task> = listOf(),
+    val todaySubtasks: List<Subtask> = listOf()
 )

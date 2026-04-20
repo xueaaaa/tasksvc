@@ -5,9 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,8 +40,6 @@ import io.github.boguszpawlowski.composecalendar.kotlinxDateTime.now
 import io.github.boguszpawlowski.composecalendar.rememberSelectableCalendarState
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.minus
 import kotlinx.datetime.toJavaLocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -73,7 +69,7 @@ fun CalendarScreen(
                 ) {
                     ViewTaskSheet(
                         task = selectedTask!!,
-                        onSubtaskChekedChange = { viewModel.changeSubtaskCompletedStatus(it) },
+                        onSubtaskCheckedChange = { viewModel.changeSubtaskCompletedStatus(it) },
                         onSubtaskRemoveButtonClick = { viewModel.removeSubtask(it) },
                         onClose = { viewTaskSheet = false }
                     )
@@ -98,6 +94,9 @@ fun CalendarScreen(
                     val tasks = uiState.value.tasks.filter {
                         it.deadlineDate.toLocalDate() == day.date && !it.completed
                     }
+                    val subtasks = uiState.value.subtasks.filter {
+                        it.deadlineDate.toLocalDate() == day.date && !it.completed
+                    }
 
                     Column(
                         modifier = Modifier
@@ -116,7 +115,7 @@ fun CalendarScreen(
                                     else Color.Unspecified
                         )
 
-                        if (!tasks.isEmpty() && !day.date.isBefore(LocalDate.now().toJavaLocalDate()))
+                        if ((!tasks.isEmpty() || !subtasks.isEmpty()) && !day.date.isBefore(LocalDate.now().toJavaLocalDate()))
                             Box(
                                 modifier = Modifier
                                     .size(4.dp)
