@@ -1,6 +1,10 @@
 package com.xueaaaa.tasksvc
 
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -13,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xueaaaa.tasksvc.domain.repository.settings.SettingsRepository
 import com.xueaaaa.tasksvc.domain.repository.settings.SettingsState
+import com.xueaaaa.tasksvc.notifications.AlarmReceiver
 import com.xueaaaa.tasksvc.ui.navigation.AppNavigation
 import com.xueaaaa.tasksvc.ui.theme.TasksvcTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,6 +30,7 @@ class MainActivity: AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
         setContent {
             val settings by settingsRepo

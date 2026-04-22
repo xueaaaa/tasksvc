@@ -20,7 +20,6 @@ class SettingsRepositoryImpl @Inject constructor(
         dataStore.data.map { set ->
             SettingsState(
                 darkMode = set[SettingsKeys.DARK_MODE] ?: false,
-                language = set[SettingsKeys.LANGUAGE] ?: "ru",
                 morningNotifications = set[SettingsKeys.MORNING_NOTIFICATIONS] ?: false,
                 morningNotificationsTime = LocalTime.parse(set[SettingsKeys.MORNING_NOTIFICATIONS_TIME] ?: "09:00"),
                 eveningNotifications = set[SettingsKeys.EVENING_NOTIFICATIONS] ?: false,
@@ -30,10 +29,6 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun setDarkMode(enabled: Boolean) {
         dataStore.edit { it[SettingsKeys.DARK_MODE] = enabled }
-    }
-
-    override suspend fun setLanguage(language: String) {
-        dataStore.edit { it[SettingsKeys.LANGUAGE] = language }
     }
 
     override suspend fun setMorningNotifications(enabled: Boolean) {

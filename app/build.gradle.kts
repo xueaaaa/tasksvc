@@ -73,4 +73,5 @@ dependencies {
     implementation("io.github.boguszpawlowski.composecalendar:kotlinx-datetime:1.4.0")
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
     implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation("com.google.android.material:material:1.12.0")
 }
