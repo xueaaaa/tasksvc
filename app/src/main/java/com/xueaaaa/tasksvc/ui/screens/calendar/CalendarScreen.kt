@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -36,11 +38,15 @@ import com.xueaaaa.tasksvc.ui.components.subtasks.ViewSubtaskSheet
 import com.xueaaaa.tasksvc.ui.components.tasks.TaskCard
 import com.xueaaaa.tasksvc.ui.components.tasks.ViewTaskSheet
 import io.github.boguszpawlowski.composecalendar.SelectableCalendar
+import io.github.boguszpawlowski.composecalendar.header.DefaultMonthHeader
 import io.github.boguszpawlowski.composecalendar.kotlinxDateTime.now
 import io.github.boguszpawlowski.composecalendar.rememberSelectableCalendarState
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,8 +94,32 @@ fun CalendarScreen(
                 }
             }
 
+            val locale = Locale.getDefault()
+            val formatter = DateTimeFormatter.ofPattern("LLLL yyyy", locale)
             SelectableCalendar(
                 calendarState = calendarState,
+                monthHeader = { monthState ->
+                    Text(
+                        text = monthState.currentMonth.atDay(1).format(formatter).capitalize(locale),
+                        style = MaterialTheme.typography.headlineMedium,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                },
+                daysOfWeekHeader = {
+                    Row {
+                        it.forEach { day ->
+                            Text(
+                                text = day.getDisplayName(TextStyle.SHORT, locale),
+                                style = MaterialTheme.typography.bodySmall,
+                                textAlign = TextAlign.Center,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                },
                 dayContent = { day ->
                     val tasks = uiState.value.tasks.filter {
                         it.deadlineDate.toLocalDate() == day.date && !it.completed
