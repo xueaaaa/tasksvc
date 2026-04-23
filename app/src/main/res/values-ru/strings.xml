@@ -19,7 +19,7 @@
     <string name="add">Добавить</string>
     <string name="edit">Редактировать</string>
     <string name="remove">Удалить</string>
-    <string name="dismiss">Отмена</string>
+    <string name="dismiss">Отклонить</string>
     <string name="close">Закрыть</string>
     <string name="edit_subject">Редактировать предмет</string>
     <string name="write_subject_name">Введите название предмета…</string>
@@ -34,7 +34,7 @@
     <string name="task_weight">Приоритет задачи</string>
     <string name="write_task_title">Введите название задачи…</string>
     <string name="task_delete_confirm">Вы собираетесь удалить эту задачу вместе со всеми подзадачами. Вы уверены?</string>
-    <string name="days_left">Осталось %s дн.</string>
+    <string name="days_left">Осталось дней: %s</string>
     <string name="weight">Приоритет</string>
     <string name="subtasks">Подзадачи</string>
     <string name="add_subtask">Добавить подзадачу</string>
@@ -44,12 +44,29 @@
     <string name="edit_subtask">Редактировать подзадачу</string>
     <string name="calendar">Календарь</string>
     <string name="today">Сегодня</string>
+    <string name="no_date_tasks_placeholder">На выбранный день задач нет.</string>
+    <string name="no_today_tasks_placeholder">На сегодня задач нет.</string>
+    <string name="no_tasks_placeholder">Здесь пока нет задач.</string>
+    <string name="no_subjects_placeholder">Здесь пока нет предметов.</string>
+    <string name="no_teachers_placeholder">Здесь пока нет преподавателей.</string>
+    <string name="no_subtasks_placeholder">Здесь пока нет подзадач.</string>
+    <string name="add_first_element_placeholder">Добавьте первый элемент.</string>
+    <string name="settings">Настройки</string>
+    <string name="dark_mode">Тёмная тема</string>
+    <string name="morning_notifications">Утренние уведомления</string>
+    <string name="morning_notifications_time">Время утренних уведомлений</string>
+    <string name="evening_notifications">Вечерние уведомления</string>
+    <string name="evening_notifications_time">Время вечерних уведомлений</string>
+
+    <string name="morning_notification_title">Доброе утро! У вас %d задач на сегодня.</string>
+    <string name="evening_notification_title">Добрый вечер! У вас осталось %d невыполненных задач.</string>
+    <string name="notification_text">Нажмите, чтобы посмотреть.</string>
 
     <string name="subject_name_empty_field_error">Название предмета не заполнено.</string>
     <string name="task_title_empty_field_error">Название задачи не заполнено.</string>
     <string name="invalid_date_time_error">Некорректное значение даты или времени.</string>
     <string name="empty_subject_error">Предмет не может быть пустым.</string>
     <string name="empty_task_error">Подзадача не может существовать без основной задачи.</string>
-    <string name="insertion_error">Ошибка при создании записи. Пожалуйста, попробуйте снова.</string>
+    <string name="insertion_error">Ошибка при создании записи. Пожалуйста, попробуйте ещё раз.</string>
     <string name="unknown_error">Неизвестная ошибка.</string>
 </resources>
