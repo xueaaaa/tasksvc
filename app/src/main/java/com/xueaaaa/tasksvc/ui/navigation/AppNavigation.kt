@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.outlined.Book
 import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,6 +39,7 @@ import com.xueaaaa.tasksvc.ui.components.subjects.AddSubjectSheet
 import com.xueaaaa.tasksvc.ui.components.tasks.AddTaskSheet
 import com.xueaaaa.tasksvc.ui.screens.calendar.CalendarScreen
 import com.xueaaaa.tasksvc.ui.screens.overview.OverviewScreen
+import com.xueaaaa.tasksvc.ui.screens.settings.SettingsScreen
 import com.xueaaaa.tasksvc.ui.screens.subjects.SubjectsScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -67,6 +70,12 @@ fun AppNavigation(
             unselectedIcon = Icons.Outlined.Book,
             selectedIcon = Icons.Filled.Book,
             screen = Screens.SUBJECTS
+        ),
+        BottomNavItem(
+            titleId = R.string.settings,
+            unselectedIcon = Icons.Outlined.Settings,
+            selectedIcon = Icons.Filled.Settings,
+            screen = Screens.SETTINGS
         )
     )
 
@@ -152,6 +161,10 @@ fun AppNavigation(
 
                 composable(Screens.SUBJECTS.name) {
                     SubjectsScreen()
+                }
+
+                composable(Screens.SETTINGS.name) {
+                    SettingsScreen()
                 }
             }
         }

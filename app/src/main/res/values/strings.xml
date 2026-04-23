@@ -51,6 +51,12 @@
     <string name="no_teachers_placeholder">There are no teachers here yet.</string>
     <string name="no_subtasks_placeholder">There are not subtasks here yet.</string>
     <string name="add_first_element_placeholder">Add the first element here.</string>
+    <string name="settings">Settings</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="morning_notifications">Morning notifications</string>
+    <string name="morning_notifications_time">Morning notifications time</string>
+    <string name="evening_notifications">Evening notifications</string>
+    <string name="evening_notifications_time">Evening notifications time</string>
 
     <string name="morning_notification_title">Good morning! You have %d tasks for today.</string>
     <string name="evening_notification_title">Good evening! You have %d tasks left to complete.</string>

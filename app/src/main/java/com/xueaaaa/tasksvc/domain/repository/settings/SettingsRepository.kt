@@ -10,4 +10,5 @@ interface SettingsRepository {
     suspend fun setMorningNotifications(enabled: Boolean)
     suspend fun setMorningNotificationsTime(time: LocalTime)
     suspend fun setEveningNotifications(enabled: Boolean)
-    suspend fun setEveningNotificationsTime(time: LocalTime)}
+    suspend fun setEveningNotificationsTime(time: LocalTime)
+}
