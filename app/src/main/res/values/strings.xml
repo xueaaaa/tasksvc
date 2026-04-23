@@ -44,6 +44,13 @@
     <string name="edit_subtask">Edit subtask</string>
     <string name="calendar">Calendar</string>
     <string name="today">Today</string>
+    <string name="no_date_tasks_placeholder">There are no tasks on the selected day.</string>
+    <string name="no_today_tasks_placeholder">You have no tasks for today.</string>
+    <string name="no_tasks_placeholder">There are no tasks here yet.</string>
+    <string name="no_subjects_placeholder">There are no subjects here yet.</string>
+    <string name="no_teachers_placeholder">There are no teachers here yet.</string>
+    <string name="no_subtasks_placeholder">There are not subtasks here yet.</string>
+    <string name="add_first_element_placeholder">Add the first element here.</string>
 
     <string name="morning_notification_title">Good morning! You have %d tasks for today.</string>
     <string name="evening_notification_title">Good evening! You have %d tasks left to complete.</string>

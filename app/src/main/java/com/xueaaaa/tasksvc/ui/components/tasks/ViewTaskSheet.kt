@@ -73,7 +73,7 @@ fun ViewTaskSheet(
     if (viewSubjectSheet) {
         ModalBottomSheet(
             onDismissRequest = { viewSubjectSheet = false },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
         ) {
             ViewSubjectSheet(
                 subject = task.subject,
@@ -228,6 +228,18 @@ fun ViewTaskSheet(
                         onCheckedChange = onSubtaskCheckedChange,
                         onRemoveButtonClick = onSubtaskRemoveButtonClick
                     )
+                }
+
+                if (task.subtasks.count() == 0) {
+                    item {
+                        Text(
+                            text = stringResource(R.string.no_subtasks_placeholder),
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
             }
 

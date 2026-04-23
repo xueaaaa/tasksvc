@@ -122,25 +122,38 @@ fun OverviewScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                items(uiState.value.todayTasks) {
-                    TaskCard(
-                        task = it,
-                        onViewTask = {
-                            selectedTaskId = it.id
-                            viewTaskSheet = true
-                        },
-                        onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
-                        onRemoveButtonClick = { viewModel.removeTask(it) }
-                    )
-                }
+                if (uiState.value.todayTasks.count() + uiState.value.todaySubtasks.count() > 0) {
+                    items(uiState.value.todayTasks) {
+                        TaskCard(
+                            task = it,
+                            onViewTask = {
+                                selectedTaskId = it.id
+                                viewTaskSheet = true
+                            },
+                            onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
+                            onRemoveButtonClick = { viewModel.removeTask(it) }
+                        )
+                    }
 
-                items(uiState.value.todaySubtasks) {
-                    SubtaskCard(
-                        subtask = it,
-                        onViewSubtask = { },
-                        onCheckedChange = { _ -> viewModel.changeSubtaskCompletedStatus(it) },
-                        onRemoveButtonClick = { viewModel.removeSubtask(it) }
-                    )
+                    items(uiState.value.todaySubtasks) {
+                        SubtaskCard(
+                            subtask = it,
+                            onViewSubtask = { },
+                            onCheckedChange = { _ -> viewModel.changeSubtaskCompletedStatus(it) },
+                            onRemoveButtonClick = { viewModel.removeSubtask(it) }
+                        )
+                    }
+                }
+                else {
+                    item {
+                        Text(
+                            text = stringResource(R.string.no_today_tasks_placeholder),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
 
                 item {
@@ -183,16 +196,29 @@ fun OverviewScreen(
                     ) { }
                 }
 
-                items(uiState.value.tasks) {
-                    TaskCard(
-                        task = it,
-                        onViewTask = {
-                            selectedTaskId = it.id
-                            viewTaskSheet = true
-                        },
-                        onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
-                        onRemoveButtonClick = { viewModel.removeTask(it) }
-                    )
+                if (uiState.value.tasks.count() > 0) {
+                    items(uiState.value.tasks) {
+                        TaskCard(
+                            task = it,
+                            onViewTask = {
+                                selectedTaskId = it.id
+                                viewTaskSheet = true
+                            },
+                            onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
+                            onRemoveButtonClick = { viewModel.removeTask(it) }
+                        )
+                    }
+                }
+                else {
+                    item {
+                        Text(
+                            text = stringResource(R.string.no_tasks_placeholder),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
             }
         }

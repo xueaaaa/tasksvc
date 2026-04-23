@@ -40,6 +40,7 @@ class CalendarViewModel @Inject constructor(
                     )
                 }
             }
+            onSelectedDateChange(LocalDate.now())
         }
     }
 

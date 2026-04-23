@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,11 +29,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.xueaaaa.tasksvc.R
 import com.xueaaaa.tasksvc.ui.components.subtasks.SubtaskCard
 import com.xueaaaa.tasksvc.ui.components.subtasks.ViewSubtaskSheet
 import com.xueaaaa.tasksvc.ui.components.tasks.TaskCard
@@ -158,25 +161,38 @@ fun CalendarScreen(
             Spacer(modifier = Modifier.height(12.dp))
 
             LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(uiState.value.selectedDateTasks) {
-                    TaskCard(
-                        task = it,
-                        onViewTask = {
-                            selectedTaskId = it.id
-                            viewTaskSheet = true
-                        },
-                        onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
-                        onRemoveButtonClick = { viewModel.removeTask(it) }
-                    )
-                }
+                if (uiState.value.selectedDateTasks.count() + uiState.value.selectedDateSubtasks.count() > 0) {
+                    items(uiState.value.selectedDateTasks) {
+                        TaskCard(
+                            task = it,
+                            onViewTask = {
+                                selectedTaskId = it.id
+                                viewTaskSheet = true
+                            },
+                            onCheckedChange = { _ -> viewModel.changeTaskCompletedStatus(it) },
+                            onRemoveButtonClick = { viewModel.removeTask(it) }
+                        )
+                    }
 
-                items(uiState.value.selectedDateSubtasks) {
-                    SubtaskCard(
-                        subtask = it,
-                        onViewSubtask = { },
-                        onCheckedChange = { viewModel.changeSubtaskCompletedStatus(it) },
-                        onRemoveButtonClick = { viewModel.removeSubtask(it) },
-                    )
+                    items(uiState.value.selectedDateSubtasks) {
+                        SubtaskCard(
+                            subtask = it,
+                            onViewSubtask = { },
+                            onCheckedChange = { viewModel.changeSubtaskCompletedStatus(it) },
+                            onRemoveButtonClick = { viewModel.removeSubtask(it) },
+                        )
+                    }
+                }
+                else {
+                    item {
+                        Text(
+                            text = stringResource(R.string.no_date_tasks_placeholder),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
                 }
             }
         }

@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -96,15 +97,28 @@ fun SubjectsScreen(
             LazyColumn(
                 modifier = Modifier.fillMaxSize()
             ) {
-                items(uiState.value.subjects) {
-                    SubjectCard(
-                        subject = it,
-                        onRemoveButtonClick = { viewModel.remove(it) },
-                        onViewSubject = {
-                            viewSubjectSheetOpened = true
-                            selectedSubject = it
-                        }
-                    )
+                if (uiState.value.subjects.count() > 0) {
+                    items(uiState.value.subjects) {
+                        SubjectCard(
+                            subject = it,
+                            onRemoveButtonClick = { viewModel.remove(it) },
+                            onViewSubject = {
+                                viewSubjectSheetOpened = true
+                                selectedSubject = it
+                            }
+                        )
+                    }
+                }
+                else {
+                    item {
+                        Text(
+                            text = stringResource(R.string.no_subjects_placeholder),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
             }
         }
